@@ -95,6 +95,103 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.2s ease-out forwards;
     }
+
+    /* Styling Eksplisit Tombol Moda Layanan Kargo agar kontras saat aktif di Mobile & Desktop */
+    .service-btn {
+      background-color: #F8FAFC !important;
+      color: #475569 !important;
+      border: 1.5px solid #E2E8F0 !important;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .service-btn i {
+      color: #475569 !important;
+    }
+    .service-btn:not(.active):hover {
+      background-color: #E2E8F0 !important;
+      color: #0F172A !important;
+    }
+    .service-btn.active,
+    .service-btn.active:hover,
+    .service-btn.active:focus,
+    .service-btn.active:active {
+      background-color: #0F172A !important;
+      color: #FFFFFF !important;
+      border-color: #0F172A !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+      cursor: default !important;
+      pointer-events: none;
+    }
+    .service-btn.active i,
+    .service-btn.active:hover i,
+    .service-btn.active:focus i {
+      color: #F59E0B !important;
+    }
+
+    /* Styling Eksplisit Tombol Filter Status Tracking tanpa efek hover saat aktif */
+    .track-filter-btn {
+      background-color: #F1F5F9 !important;
+      color: #334155 !important;
+      border: 1.5px solid #E2E8F0 !important;
+      font-weight: 600 !important;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .track-filter-btn:not(.active):hover {
+      background-color: #E2E8F0 !important;
+      color: #0F172A !important;
+    }
+    .track-filter-btn.active,
+    .track-filter-btn.active:hover,
+    .track-filter-btn.active:focus,
+    .track-filter-btn.active:active {
+      background-color: #0F172A !important;
+      color: #FFFFFF !important;
+      border-color: #0F172A !important;
+      font-weight: 700 !important;
+      cursor: default !important;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18) !important;
+    }
+
+    /* Styling Eksplisit Tombol Rute Cepat & Top Up Nominal tanpa efek hover saat aktif */
+    .quick-route-btn {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border: 1.5px solid #E2E8F0 !important;
+    }
+    .quick-route-btn:not(.active):hover {
+      background-color: #FEF3C7 !important;
+      border-color: #F59E0B !important;
+    }
+    .quick-route-btn.active,
+    .quick-route-btn.active:hover,
+    .quick-route-btn.active:focus,
+    .quick-route-btn.active:active {
+      background-color: #0F172A !important;
+      color: #FBBF24 !important;
+      border-color: #0F172A !important;
+      cursor: default !important;
+      pointer-events: none;
+    }
+
+    .topup-amt-btn {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1.5px solid #E2E8F0 !important;
+    }
+    .topup-amt-btn:not(.active):hover {
+      background-color: #FFFBEB !important;
+      border-color: #F59E0B !important;
+    }
+    .topup-amt-btn.active,
+    .topup-amt-btn.active:hover,
+    .topup-amt-btn.active:focus,
+    .topup-amt-btn.active:active {
+      background-color: #FEF3C7 !important;
+      color: #0F172A !important;
+      border: 2px solid #F59E0B !important;
+      cursor: default !important;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row">
@@ -370,16 +467,16 @@
               <div>
                 <span class="text-[11px] font-semibold text-slate-500 block mb-1.5">Rute Unggulan Single Rate (Klik Cepat):</span>
                 <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Makassar')" class="shrink-0 text-[11px] font-bold bg-slate-100 hover:bg-amber-100 text-navy-900 border border-slate-200 hover:border-gold-500 px-3 py-1.5 rounded-lg transition">
+                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Makassar', this)" class="quick-route-btn active shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
                     JKT → Makassar (Rp 25rb/kg)
                   </button>
-                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Manado')" class="shrink-0 text-[11px] font-bold bg-slate-100 hover:bg-amber-100 text-navy-900 border border-slate-200 hover:border-gold-500 px-3 py-1.5 rounded-lg transition">
+                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Manado', this)" class="quick-route-btn shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
                     JKT → Manado (Rp 27rb/kg)
                   </button>
-                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Banjarmasin')" class="shrink-0 text-[11px] font-bold bg-slate-100 hover:bg-amber-100 text-navy-900 border border-slate-200 hover:border-gold-500 px-3 py-1.5 rounded-lg transition">
+                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Banjarmasin', this)" class="quick-route-btn shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
                     JKT → Banjarmasin (Rp 20rb/kg)
                   </button>
-                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Pontianak')" class="shrink-0 text-[11px] font-bold bg-slate-100 hover:bg-amber-100 text-navy-900 border border-slate-200 hover:border-gold-500 px-3 py-1.5 rounded-lg transition">
+                  <button type="button" onclick="quickSelectRoute('Jakarta', 'Pontianak', this)" class="quick-route-btn shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
                     JKT → Pontianak (Rp 15rb/kg)
                   </button>
                 </div>
@@ -418,19 +515,19 @@
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1.5">Moda Layanan Kargo</label>
                 <div class="grid grid-cols-4 gap-2">
-                  <button type="button" onclick="selectService('Darat', this)" class="service-btn active bg-navy-900 text-white border border-navy-900 rounded-xl py-2.5 px-2 text-center transition">
-                    <i class="fa-solid fa-truck text-sm block mb-1 text-gold-400"></i>
+                  <button type="button" onclick="selectService('Darat', this)" class="service-btn active rounded-xl py-2.5 px-2 text-center transition">
+                    <i class="fa-solid fa-truck text-sm block mb-1"></i>
                     <span class="text-xs font-bold block">Darat</span>
                   </button>
-                  <button type="button" onclick="selectService('Laut', this)" class="service-btn bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl py-2.5 px-2 text-center transition">
+                  <button type="button" onclick="selectService('Laut', this)" class="service-btn rounded-xl py-2.5 px-2 text-center transition">
                     <i class="fa-solid fa-ship text-sm block mb-1"></i>
                     <span class="text-xs font-bold block">Laut</span>
                   </button>
-                  <button type="button" onclick="selectService('Udara', this)" class="service-btn bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl py-2.5 px-2 text-center transition">
+                  <button type="button" onclick="selectService('Udara', this)" class="service-btn rounded-xl py-2.5 px-2 text-center transition">
                     <i class="fa-solid fa-plane-departure text-sm block mb-1"></i>
                     <span class="text-xs font-bold block">Udara</span>
                   </button>
-                  <button type="button" onclick="selectService('Trucking', this)" class="service-btn bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl py-2.5 px-2 text-center transition">
+                  <button type="button" onclick="selectService('Trucking', this)" class="service-btn rounded-xl py-2.5 px-2 text-center transition">
                     <i class="fa-solid fa-truck-moving text-sm block mb-1"></i>
                     <span class="text-xs font-bold block">Trucking</span>
                   </button>
@@ -607,10 +704,10 @@
           </div>
           <!-- Filter Pills -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button onclick="filterTracking('ALL', this)" class="track-filter-btn active bg-navy-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">Semua Resi</button>
-            <button onclick="filterTracking('Menunggu Pickup', this)" class="track-filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0">Menunggu Pickup</button>
-            <button onclick="filterTracking('Dalam Transit', this)" class="track-filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0">Dalam Transit</button>
-            <button onclick="filterTracking('Terkirim', this)" class="track-filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0">Terkirim (e-POD)</button>
+            <button type="button" onclick="filterTracking('ALL', this)" class="track-filter-btn active text-xs px-3.5 py-2 rounded-xl shrink-0">Semua Resi</button>
+            <button type="button" onclick="filterTracking('Menunggu Pickup', this)" class="track-filter-btn text-xs px-3.5 py-2 rounded-xl shrink-0">Menunggu Pickup</button>
+            <button type="button" onclick="filterTracking('Dalam Transit', this)" class="track-filter-btn text-xs px-3.5 py-2 rounded-xl shrink-0">Dalam Transit</button>
+            <button type="button" onclick="filterTracking('Terkirim', this)" class="track-filter-btn text-xs px-3.5 py-2 rounded-xl shrink-0">Terkirim (e-POD)</button>
           </div>
         </div>
 
@@ -1083,9 +1180,9 @@
       <div>
         <label class="text-xs font-bold text-slate-600 block mb-2">Pilih Nominal Deposit</label>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="setTopupAmount(500000, this)" class="topup-amt-btn border border-slate-200 rounded-xl py-2.5 text-xs font-bold text-navy-900 hover:border-gold-500 hover:bg-amber-50">Rp 500.000</button>
-          <button type="button" onclick="setTopupAmount(1000000, this)" class="topup-amt-btn border-2 border-gold-500 bg-amber-50 rounded-xl py-2.5 text-xs font-bold text-navy-900">Rp 1.000.000</button>
-          <button type="button" onclick="setTopupAmount(2500000, this)" class="topup-amt-btn border border-slate-200 rounded-xl py-2.5 text-xs font-bold text-navy-900 hover:border-gold-500 hover:bg-amber-50">Rp 2.500.000</button>
+          <button type="button" onclick="setTopupAmount(500000, this)" class="topup-amt-btn rounded-xl py-2.5 text-xs font-bold">Rp 500.000</button>
+          <button type="button" onclick="setTopupAmount(1000000, this)" class="topup-amt-btn active rounded-xl py-2.5 text-xs font-bold">Rp 1.000.000</button>
+          <button type="button" onclick="setTopupAmount(2500000, this)" class="topup-amt-btn rounded-xl py-2.5 text-xs font-bold">Rp 2.500.000</button>
         </div>
       </div>
 
@@ -1599,9 +1696,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function quickSelectRoute(origin, dest) {
+    function quickSelectRoute(origin, dest, btnElement) {
       document.getElementById('originCity').value = origin;
       document.getElementById('destCity').value = dest;
+      document.querySelectorAll('.quick-route-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
       appState.selectedCourierIndex = 0;
       calculateRates();
       showToast(`Rute ${origin} → ${dest} dipilih (Vendor optimal otomatis terpilih).`);
@@ -1611,13 +1710,9 @@
     function selectService(service, btnElement) {
       appState.selectedService = service;
       document.querySelectorAll('.service-btn').forEach(btn => {
-        btn.classList.remove('active', 'bg-navy-900', 'text-white', 'border-navy-900');
-        btn.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200');
-        btn.querySelector('i').classList.remove('text-gold-400');
+        btn.classList.remove('active');
       });
-      btnElement.classList.add('active', 'bg-navy-900', 'text-white', 'border-navy-900');
-      btnElement.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200');
-      btnElement.querySelector('i').classList.add('text-gold-400');
+      btnElement.classList.add('active');
 
       const divisor = service === 'Udara' ? 6000 : 4000;
       document.getElementById('divisorInfo').textContent = `Pembagi Vol: /${divisor.toLocaleString('id-ID')}`;
@@ -1881,11 +1976,11 @@
     // 5. LIVE TRACKING & e-POD
     function filterTracking(status, btn) {
       document.querySelectorAll('.track-filter-btn').forEach(b => {
-        b.classList.remove('active', 'bg-navy-900', 'text-white');
-        b.classList.add('bg-slate-100', 'text-slate-600');
+        b.classList.remove('active');
       });
-      btn.classList.add('active', 'bg-navy-900', 'text-white');
-      btn.classList.remove('bg-slate-100', 'text-slate-600');
+      if (btn) {
+        btn.classList.add('active');
+      }
       renderShipments(status);
     }
 
@@ -2033,11 +2128,11 @@
       appState.topupAmount = amt;
       document.getElementById('selectedTopupText').textContent = formatRupiah(amt);
       document.querySelectorAll('.topup-amt-btn').forEach(b => {
-        b.classList.remove('border-2', 'border-gold-500', 'bg-amber-50');
-        b.classList.add('border', 'border-slate-200');
+        b.classList.remove('active');
       });
-      btn.classList.remove('border', 'border-slate-200');
-      btn.classList.add('border-2', 'border-gold-500', 'bg-amber-50');
+      if (btn) {
+        btn.classList.add('active');
+      }
     }
 
     function confirmTopup() {
