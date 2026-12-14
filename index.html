@@ -212,7 +212,6 @@
           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
           class="h-12 w-auto object-contain block"
         />
-        <!-- Fallback Vektor Logam Silver-Gold Identik Tanpa Background/Border/Tagline -->
         <svg style="display:none;" class="h-12 w-auto" viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SUPER PAKET">
           <defs>
             <linearGradient id="spSilverSide" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -236,6 +235,8 @@
           <path d="M 18 92 C 4 114, 58 122, 210 92 C 95 110, 26 108, 24 90 Z" fill="url(#spGoldSide)"/>
         </svg>
       </div>
+    </div>
+
     <!-- Identitas Toko Mitra (Klik menuju Profil) -->
     <div onclick="switchTab('profil')" class="px-6 py-4 border-b border-white/10 bg-navy-950/40 hover:bg-white/5 cursor-pointer transition group">
       <div class="flex items-center justify-between gap-2">
@@ -683,10 +684,13 @@
                 <!-- Diisi otomatis via JS -->
               </div>
 
-              <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-extrabold text-sm py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
-                <i class="fa-solid fa-print"></i>
-                <span>Potong Saldo & Terbitkan Resi</span>
-              </button>
+              <!-- Action Area: Mencegah double submit & menyediakan opsi Lihat Detail atau Batalkan Resi -->
+              <div id="bookingActionContainer" class="space-y-2">
+                <button type="submit" id="submitBookingBtn" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-extrabold text-sm py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                  <i class="fa-solid fa-print"></i>
+                  <span>Potong Saldo & Terbitkan Resi</span>
+                </button>
+              </div>
             </form>
           </div>
 
@@ -694,219 +698,204 @@
       </div>
 
       <!-- ================================================================== -->
-      <!-- VIEW 2: LIVE TRACKING & e-POD                                      -->
+      <!-- VIEW 2: LIVE TRACKING & BUKTI SERAH TERIMA (e-POD)                 -->
       <!-- ================================================================== -->
-      <div id="view-tracking" class="hidden space-y-4 animate-fade-up">
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+      <div id="view-tracking" class="hidden space-y-5 animate-fade-up">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="font-extrabold text-base text-navy-900">Live Tracking & Bukti Serah Terima (e-POD)</h2>
+            <h2 class="font-extrabold text-base sm:text-lg text-navy-900">Live Tracking & Bukti Serah Terima (e-POD)</h2>
             <p class="text-xs text-slate-500">Pantau status pengiriman real-time seluruh mitra kargo dalam satu layar</p>
           </div>
-          <!-- Filter Pills -->
+
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" onclick="filterTracking('ALL', this)" class="track-filter-btn active text-xs px-3.5 py-2 rounded-xl shrink-0">Semua Resi</button>
-            <button type="button" onclick="filterTracking('Menunggu Pickup', this)" class="track-filter-btn text-xs px-3.5 py-2 rounded-xl shrink-0">Menunggu Pickup</button>
-            <button type="button" onclick="filterTracking('Dalam Transit', this)" class="track-filter-btn text-xs px-3.5 py-2 rounded-xl shrink-0">Dalam Transit</button>
-            <button type="button" onclick="filterTracking('Terkirim', this)" class="track-filter-btn text-xs px-3.5 py-2 rounded-xl shrink-0">Terkirim (e-POD)</button>
+            <button type="button" onclick="filterTracking('ALL', this)" class="track-filter-btn active shrink-0 text-xs px-3.5 py-2 rounded-xl transition">Semua Resi</button>
+            <button type="button" onclick="filterTracking('WAITING', this)" class="track-filter-btn shrink-0 text-xs px-3.5 py-2 rounded-xl transition">Menunggu Pickup</button>
+            <button type="button" onclick="filterTracking('TRANSIT', this)" class="track-filter-btn shrink-0 text-xs px-3.5 py-2 rounded-xl transition">Dalam Transit</button>
+            <button type="button" onclick="filterTracking('DELIVERED', this)" class="track-filter-btn shrink-0 text-xs px-3.5 py-2 rounded-xl transition">Terkirim (e-POD)</button>
+            <button type="button" onclick="filterTracking('CANCELLED', this)" class="track-filter-btn shrink-0 text-xs px-3.5 py-2 rounded-xl transition">Dibatalkan</button>
           </div>
         </div>
 
-        <!-- Responsive Grid untuk Kartu Resi (1 col HP, 2 col Tablet, 3 col Desktop) -->
-        <div id="shipmentListContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div id="shipmentTrackingList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Diisi otomatis via JS -->
         </div>
       </div>
 
       <!-- ================================================================== -->
-      <!-- VIEW 3: SKEMA KOMISI & SIMULATOR PROFIT INTERAKTIF                 -->
+      <!-- VIEW 3: SKEMA KOMISI MITRA & SIMULATOR PROFIT AGEN                 -->
       <!-- ================================================================== -->
-      <div id="view-komisi" class="hidden animate-fade-up">
+      <div id="view-komisi" class="hidden space-y-5 animate-fade-up">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- Kolom Kiri (6/12): Struktur Skema Profit & Simulator Interaktif -->
-          <div class="lg:col-span-6 space-y-4">
-            <!-- Kartu Formula Skema Mitra -->
-            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-5 shadow-md border border-navy-700 space-y-4">
-              <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div class="flex items-center gap-3">
-                  <div class="logo-seamless">
-                    <img
-                      src="Logogram Super Paket_small.webp"
-                      alt="SUPER PAKET"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                      class="h-8 w-auto object-contain block"
-                    />
-                    <svg style="display:none;" class="h-8 w-auto" viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SUPER PAKET">
-                      <defs>
-                        <linearGradient id="spSilverCard" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#FFFFFF"/>
-                          <stop offset="48%" stop-color="#E2E8F0"/>
-                          <stop offset="52%" stop-color="#94A3B8"/>
-                          <stop offset="100%" stop-color="#F8FAFC"/>
-                        </linearGradient>
-                        <linearGradient id="spGoldCard" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#FDE68A"/>
-                          <stop offset="45%" stop-color="#F59E0B"/>
-                          <stop offset="85%" stop-color="#B45309"/>
-                          <stop offset="100%" stop-color="#FBBF24"/>
-                        </linearGradient>
-                      </defs>
-                      <g transform="skewX(-12) translate(22, 0)">
-                        <text x="2" y="54" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="52" letter-spacing="-1.5" fill="url(#spSilverCard)" stroke="#475569" stroke-width="0.9">SUPER</text>
-                        <polygon points="212,14 246,35 212,56 223,35" fill="url(#spGoldCard)" stroke="#B45309" stroke-width="0.8"/>
-                        <text x="22" y="102" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="50" letter-spacing="-1.5" fill="url(#spGoldCard)" stroke="#92400E" stroke-width="0.9">PAKET</text>
-                      </g>
-                      <path d="M 18 92 C 4 114, 58 122, 210 92 C 95 110, 26 108, 24 90 Z" fill="url(#spGoldCard)"/>
-                    </svg>
-                  </div>
-                  <span class="text-xs font-extrabold text-gold-400 uppercase tracking-wider">Skema Profit Mitra</span>
+          <!-- Kolom Kiri (6/12): Breakdown Keuntungan & Simulator -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-5 shadow-md space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-navy-900 px-2.5 py-0.5 rounded-full">
+                    Struktur Komersial Resmi
+                  </span>
+                  <h2 class="font-extrabold text-lg mt-1.5">Keuntungan Langsung Agen: 30%</h2>
                 </div>
-                <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold">Total Cuan 30%</span>
+                <div class="logo-seamless shrink-0">
+                  <img
+                    src="Logogram Super Paket_small.webp"
+                    alt="SUPER PAKET"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    class="h-10 w-auto object-contain block"
+                  />
+                  <svg style="display:none;" class="h-10 w-auto" viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SUPER PAKET">
+                    <defs>
+                      <linearGradient id="spSilverCard" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="48%" stop-color="#E2E8F0"/>
+                        <stop offset="52%" stop-color="#94A3B8"/>
+                        <stop offset="100%" stop-color="#F8FAFC"/>
+                      </linearGradient>
+                      <linearGradient id="spGoldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FDE68A"/>
+                        <stop offset="45%" stop-color="#F59E0B"/>
+                        <stop offset="85%" stop-color="#B45309"/>
+                        <stop offset="100%" stop-color="#FBBF24"/>
+                      </linearGradient>
+                    </defs>
+                    <g transform="skewX(-12) translate(22, 0)">
+                      <text x="2" y="54" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="52" letter-spacing="-1.5" fill="url(#spSilverCard)" stroke="#475569" stroke-width="0.9">SUPER</text>
+                      <polygon points="212,14 246,35 212,56 223,35" fill="url(#spGoldCard)" stroke="#B45309" stroke-width="0.8"/>
+                      <text x="22" y="102" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="50" letter-spacing="-1.5" fill="url(#spGoldCard)" stroke="#92400E" stroke-width="0.9">PAKET</text>
+                    </g>
+                    <path d="M 18 92 C 4 114, 58 122, 210 92 C 95 110, 26 108, 24 90 Z" fill="url(#spGoldCard)"/>
+                  </svg>
+                </div>
               </div>
 
-              <div class="grid grid-cols-3 gap-2.5 text-center">
-                <div class="bg-white/10 rounded-xl p-3 border border-white/10">
-                  <span class="text-[10px] text-slate-300 block">Diskon Utama</span>
-                  <strong class="text-xl font-extrabold text-white font-display">40%</strong>
-                  <span class="text-[9px] text-slate-400 block mt-0.5">Bagi 1:1 (20% Mitra)</span>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+                  <span class="text-[11px] text-gold-300 font-semibold block">1. Hak Komisi Mitra</span>
+                  <p class="text-2xl font-extrabold font-display text-white mt-0.5">20%</p>
+                  <p class="text-[11px] text-slate-300 mt-1">Alokasi diskon 40% dibagi rata 1:1 (20% Agen, 20% Platform).</p>
                 </div>
-                <div class="bg-amber-500/20 rounded-xl p-3 border border-gold-400/30">
-                  <span class="text-[10px] text-amber-200 block">Share Komisi Mitra</span>
-                  <strong class="text-xl font-extrabold text-gold-400 font-display">20%</strong>
-                  <span class="text-[9px] text-amber-200/80 block mt-0.5">Potong Saldo 80%</span>
-                </div>
-                <div class="bg-emerald-500/20 rounded-xl p-3 border border-emerald-400/30">
-                  <span class="text-[10px] text-emerald-200 block">Fee Customer</span>
-                  <strong class="text-xl font-extrabold text-emerald-400 font-display">+10%</strong>
-                  <span class="text-[9px] text-emerald-200/80 block mt-0.5">Tagih Pelanggan 110%</span>
+                <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-3.5">
+                  <span class="text-[11px] text-emerald-300 font-semibold block">2. Insentif Fee Customer</span>
+                  <p class="text-2xl font-extrabold font-display text-emerald-300 mt-0.5">+10%</p>
+                  <p class="text-[11px] text-slate-200 mt-1">Pendapatan langsung dari layanan pelanggan di outlet Anda.</p>
                 </div>
               </div>
             </div>
 
-            <!-- Simulator Profit Interaktif -->
+            <!-- Simulator Perhitungan Rupiah Interaktif -->
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="font-extrabold text-sm sm:text-base text-navy-900 flex items-center gap-2">
-                  <i class="fa-solid fa-sliders text-gold-600"></i> Simulator Profit Agen
-                </h3>
-                <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Sesuai SKEMA_PROFIT_MARGIN</span>
+                <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Simulator Keuntungan Transaksi Agen</h3>
+                <span class="text-xs font-bold text-gold-700 bg-amber-100 px-2.5 py-0.5 rounded-full">Geser Slider</span>
               </div>
 
-              <div class="space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-600 font-semibold">Simulasi Tarif Dasar Ongkir:</span>
-                  <strong id="simBaseAmountDisplay" class="text-lg font-extrabold text-navy-900 font-display">Rp 1.000.000</strong>
+              <div>
+                <div class="flex justify-between text-xs mb-2">
+                  <span class="text-slate-500">Simulasi Nilai Ongkir Dasar:</span>
+                  <strong id="simBaseDisplay" class="text-navy-900 font-extrabold text-sm">Rp 1.000.000</strong>
                 </div>
-                <input id="simBaseSlider" type="range" min="100000" max="5000000" step="100000" value="1000000" oninput="updateProfitSimulator(this.value)" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer" />
-                <div class="flex justify-between text-[10px] text-slate-500 font-semibold">
+                <input id="simRange" type="range" min="100000" max="5000000" step="100000" value="1000000" oninput="updateProfitSimulator(this.value)" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                   <span>Rp 100.000</span>
-                  <span>Rp 1.000.000 (Default)</span>
+                  <span>Rp 2.500.000</span>
                   <span>Rp 5.000.000</span>
                 </div>
               </div>
 
-              <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
-                <div class="bg-navy-900 text-white px-4 py-2.5 font-bold flex justify-between">
-                  <span>Komponen Perhitungan</span>
-                  <span>Nominal Rupiah</span>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Tarif Dasar Ongkir (100%):</span>
+                  <strong id="simRowBase" class="text-navy-900">Rp 1.000.000</strong>
                 </div>
-                <div class="divide-y divide-slate-100">
-                  <div class="px-4 py-2.5 flex justify-between bg-white">
-                    <span class="text-slate-600">Tarif Dasar Ongkir (100%)</span>
-                    <strong id="simRowBase" class="text-navy-900">Rp 1.000.000</strong>
-                  </div>
-                  <div class="px-4 py-2.5 flex justify-between bg-slate-50">
-                    <span class="text-slate-600">Diskon Total Tersedia (40%)</span>
-                    <strong id="simRowTotalDisc" class="text-slate-700">Rp 400.000</strong>
-                  </div>
-                  <div class="px-4 py-2.5 flex justify-between bg-white">
-                    <span class="text-slate-600">Profit Internal Platform (20%)</span>
-                    <strong id="simRowInternalProfit" class="text-slate-700">Rp 200.000</strong>
-                  </div>
-                  <div class="px-4 py-2.5 flex justify-between bg-slate-50">
-                    <span class="text-slate-600">Hak Share Komisi Mitra (20%)</span>
-                    <strong id="simRowComm" class="text-gold-700">Rp 200.000</strong>
-                  </div>
-                  <div class="px-4 py-2.5 flex justify-between bg-white">
-                    <span class="text-slate-600">Insentif Fee Customer (+10%)</span>
-                    <strong id="simRowFee" class="text-emerald-700">+ Rp 100.000</strong>
-                  </div>
-                  <div class="px-4 py-2.5 flex justify-between bg-amber-50 font-bold">
-                    <span class="text-navy-900">Tagih ke Customer (110%)</span>
-                    <strong id="simRowCustPay" class="text-navy-900">Rp 1.100.000</strong>
-                  </div>
-                  <div class="px-4 py-2.5 flex justify-between bg-slate-50">
-                    <span class="text-slate-600">Potong Saldo Deposit Agen (80%)</span>
-                    <strong id="simRowDeduct" class="text-rose-700">- Rp 800.000</strong>
-                  </div>
-                  <div class="px-4 py-3 flex justify-between bg-emerald-600 text-white font-extrabold text-sm">
-                    <span>Total Keuntungan Bersih Agen (30%)</span>
-                    <span id="simRowNetProfit">Rp 300.000</span>
-                  </div>
+                <div class="flex justify-between text-emerald-700">
+                  <span>Insentif Fee Customer (+10%):</span>
+                  <strong id="simRowFee">+ Rp 100.000</strong>
+                </div>
+                <div class="flex justify-between border-t border-slate-200 pt-2">
+                  <span class="font-bold text-navy-900">Total Tagih ke Customer (110%):</span>
+                  <strong id="simRowCustPay" class="font-extrabold text-navy-900">Rp 1.100.000</strong>
+                </div>
+                <div class="flex justify-between text-gold-700">
+                  <span>Share Komisi Mitra (20%):</span>
+                  <strong id="simRowComm">- Rp 200.000</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Saldo Deposit Agen Terpotong (80%):</span>
+                  <strong id="simRowDeposit" class="text-navy-900">Rp 800.000</strong>
+                </div>
+                <div class="flex justify-between items-center bg-emerald-600 text-white p-3 rounded-xl mt-2">
+                  <span class="font-bold">Total Keuntungan Bersih Agen (30%):</span>
+                  <strong id="simRowTotalProfit" class="font-extrabold text-base font-display">Rp 300.000</strong>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Kolom Kanan (6/12): Tabel Komparasi Single Rate Rute Unggulan -->
-          <div class="lg:col-span-6 space-y-4">
+          <!-- Kolom Kanan (6/12): Tabel Tarif Single Rate & Strategi Vendor -->
+          <div class="lg:col-span-6 space-y-5">
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-              <div>
-                <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Komparasi Single Rate Rute Unggulan (Dari Jakarta)</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Rekomendasi otomatis vendor optimal dengan margin tertinggi di setiap rute</p>
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Daftar Tarif "Single Rate" Rute Unggulan</h3>
+                <span class="text-[11px] font-bold text-navy-900 bg-slate-100 px-2.5 py-0.5 rounded-full">Asal: Jakarta</span>
               </div>
+              <p class="text-xs text-slate-500">Pilih vendor rekomendasi sistem pada tiap rute untuk memperoleh margin maksimal.</p>
 
-              <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                <table class="w-full text-left text-xs border-collapse">
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
                   <thead>
                     <tr class="bg-navy-900 text-white">
-                      <th class="py-3 px-3">Rute Tujuan</th>
-                      <th class="py-3 px-3">Single Rate</th>
-                      <th class="py-3 px-3">Vendor Optimal</th>
-                      <th class="py-3 px-3 text-right">Cuan Agen (30%)</th>
+                      <th class="p-3 rounded-tl-xl">Kota Tujuan</th>
+                      <th class="p-3">Single Rate / kg</th>
+                      <th class="p-3">Vendor Optimal</th>
+                      <th class="p-3 rounded-tr-xl text-right">Cuan Agen (30%)</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-3 px-3 font-bold text-navy-900">Makassar</td>
-                      <td class="py-3 px-3 font-semibold">Rp 25.000/kg</td>
-                      <td class="py-3 px-3"><span class="bg-blue-50 text-blue-800 font-bold px-2 py-0.5 rounded">Indah Logistik</span></td>
-                      <td class="py-3 px-3 text-right font-extrabold text-emerald-600">+Rp 7.500/kg</td>
+                    <tr>
+                      <td class="p-3 font-bold text-navy-900">Makassar</td>
+                      <td class="p-3 font-bold">Rp 25.000/kg</td>
+                      <td class="p-3"><span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[11px]">Indah Logistik</span></td>
+                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 7.500/kg</td>
                     </tr>
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-3 px-3 font-bold text-navy-900">Manado</td>
-                      <td class="py-3 px-3 font-semibold">Rp 27.000/kg</td>
-                      <td class="py-3 px-3"><span class="bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 rounded">J&T Cargo</span></td>
-                      <td class="py-3 px-3 text-right font-extrabold text-emerald-600">+Rp 8.100/kg</td>
+                    <tr class="bg-slate-50/70">
+                      <td class="p-3 font-bold text-navy-900">Manado</td>
+                      <td class="p-3 font-bold">Rp 27.000/kg</td>
+                      <td class="p-3"><span class="bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded text-[11px]">J&T Cargo</span></td>
+                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 8.100/kg</td>
                     </tr>
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-3 px-3 font-bold text-navy-900">Mamuju</td>
-                      <td class="py-3 px-3 font-semibold">Rp 20.000/kg</td>
-                      <td class="py-3 px-3"><span class="bg-blue-50 text-blue-800 font-bold px-2 py-0.5 rounded">Indah Logistik</span></td>
-                      <td class="py-3 px-3 text-right font-extrabold text-emerald-600">+Rp 6.000/kg</td>
+                    <tr>
+                      <td class="p-3 font-bold text-navy-900">Mamuju</td>
+                      <td class="p-3 font-bold">Rp 20.000/kg</td>
+                      <td class="p-3"><span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[11px]">Indah Logistik</span></td>
+                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 6.000/kg</td>
                     </tr>
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-3 px-3 font-bold text-navy-900">Pontianak</td>
-                      <td class="py-3 px-3 font-semibold">Rp 15.000/kg</td>
-                      <td class="py-3 px-3"><span class="bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 rounded">J&T Cargo</span></td>
-                      <td class="py-3 px-3 text-right font-extrabold text-emerald-600">+Rp 4.500/kg</td>
+                    <tr class="bg-slate-50/70">
+                      <td class="p-3 font-bold text-navy-900">Pontianak</td>
+                      <td class="p-3 font-bold">Rp 15.000/kg</td>
+                      <td class="p-3"><span class="bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded text-[11px]">J&T Cargo</span></td>
+                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 4.500/kg</td>
                     </tr>
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-3 px-3 font-bold text-navy-900">Banjarmasin</td>
-                      <td class="py-3 px-3 font-semibold">Rp 20.000/kg</td>
-                      <td class="py-3 px-3"><span class="bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 rounded">J&T Cargo</span></td>
-                      <td class="py-3 px-3 text-right font-extrabold text-emerald-600">+Rp 6.000/kg</td>
+                    <tr>
+                      <td class="p-3 font-bold text-navy-900">Banjarmasin</td>
+                      <td class="p-3 font-bold">Rp 20.000/kg</td>
+                      <td class="p-3"><span class="bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded text-[11px]">J&T Cargo</span></td>
+                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 6.000/kg</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+            </div>
 
-              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 space-y-1">
-                <p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-gold-600"></i> Jaminan Privasi Margin Agen</p>
-                <p class="text-[11px] text-slate-700 leading-relaxed">
-                  Pada struk atau label resi thermal yang dicetak untuk pelanggan, sistem hanya mencantumkan <strong>Total Biaya Kirim (110%)</strong>. Rincian komisi mitra 20% dan potongan deposit 80% hanya tampil di dashboard internal Anda.
-                </p>
-              </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2 text-xs">
+              <h4 class="font-extrabold text-amber-950 flex items-center gap-1.5">
+                <i class="fa-solid fa-lightbulb text-gold-600"></i> Panduan Pemilihan Vendor Optimal di Aplikasi
+              </h4>
+              <ul class="space-y-1.5 text-slate-700">
+                <li>• <strong>J&T Cargo (FastTrack):</strong> Prioritaskan untuk rute <em>Manado, Pontianak, & Banjarmasin</em>.</li>
+                <li>• <strong>Indah Logistik (Laut):</strong> Prioritaskan untuk rute <em>Makassar & Mamuju</em>.</li>
+                <li>• <strong>Lion Parcel (JagoPack):</strong> Opsi cadangan pengiriman ekspres darurat.</li>
+              </ul>
             </div>
           </div>
 
@@ -914,22 +903,46 @@
       </div>
 
       <!-- ================================================================== -->
-      <!-- VIEW 4: RIWAYAT TRANSAKSI & MUTASI SALDO PRABAYAR                  -->
+      <!-- VIEW 4: RIWAYAT SALDO DEPOSIT & MUTASI KOMISI                      -->
       <!-- ================================================================== -->
-      <div id="view-riwayat" class="hidden space-y-4 animate-fade-up">
-        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-3">
-            <div>
-              <h2 class="font-extrabold text-base text-navy-900">Riwayat Mutasi Saldo Deposit & Profit Agen</h2>
-              <p class="text-xs text-slate-500">Catatan otomatis setiap pemotongan deposit 80%, komisi mitra 20%, dan top up saldo</p>
+      <div id="view-riwayat" class="hidden space-y-5 animate-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <h2 class="font-extrabold text-base text-navy-900">Rekapitulasi Keuntungan & Deposit</h2>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                <span class="text-slate-600 block">Komisi Mitra (20%)</span>
+                <strong id="recapCommDisplay" class="text-base font-extrabold text-gold-700 mt-0.5 block">Rp 1.480.000</strong>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                <span class="text-slate-600 block">Fee Customer (+10%)</span>
+                <strong id="recapFeeDisplay" class="text-base font-extrabold text-emerald-700 mt-0.5 block">Rp 740.000</strong>
+              </div>
             </div>
-            <button onclick="openTopupModal()" class="bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-              <i class="fa-solid fa-plus-circle"></i> Top Up Saldo
-            </button>
+
+            <div class="bg-navy-900 text-white rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-slate-300">Akumulasi Profit Bersih (30%)</span>
+                <p id="recapTotalProfitDisplay" class="text-xl font-extrabold font-display text-emerald-400 mt-0.5">Rp 2.220.000</p>
+              </div>
+              <button onclick="openTopupModal()" class="bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition">
+                + Isi Deposit
+              </button>
+            </div>
           </div>
-          <div id="walletHistoryContainer" class="divide-y divide-slate-100">
-            <!-- Diisi otomatis via JS -->
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Mutasi Saldo Deposit & Transaksi</h3>
+              <span class="text-[11px] font-bold text-slate-500">Real-Time Ledger</span>
+            </div>
+            <div id="walletHistoryList" class="space-y-2.5">
+              <!-- Diisi otomatis via JS -->
+            </div>
           </div>
+
         </div>
       </div>
 
@@ -938,96 +951,70 @@
       <!-- ================================================================== -->
       <div id="view-profil" class="hidden space-y-5 animate-fade-up">
 
-        <!-- Banner Identitas Outlet & Status Kemitraan -->
-        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-3xl p-5 sm:p-6 shadow-md border border-navy-700 relative overflow-hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-            <div class="flex items-center gap-4">
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center text-2xl sm:text-3xl font-extrabold shadow-lg shrink-0">
-                <i class="fa-solid fa-store"></i>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider bg-gold-500 text-navy-900 px-2.5 py-0.5 rounded-full">
-                    <i class="fa-solid fa-crown mr-1"></i>Gold Agen
-                  </span>
-                  <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
-                    <i class="fa-solid fa-circle-check mr-1"></i>KYC Terverifikasi
-                  </span>
-                </div>
-                <h2 id="profileHeroOutlet" class="text-xl sm:text-2xl font-extrabold mt-1.5">Toko Mebel Berkah</h2>
-                <p class="text-xs text-slate-300 mt-0.5 font-mono">
-                  ID Mitra: <strong class="text-gold-400">AV-JOG-001</strong> • Bergabung: 12 Agustus 2026
-                </p>
-              </div>
+        <!-- Header Banner Profil Agen -->
+        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-900 flex items-center justify-center text-2xl font-extrabold shadow-lg shrink-0">
+              <i class="fa-solid fa-store"></i>
             </div>
-
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
-              <div class="text-left sm:text-right">
-                <span class="text-[10px] text-slate-400 block">Hak Margin Kemitraan</span>
-                <strong class="text-sm sm:text-base font-extrabold text-emerald-400">30% Profit Bersih</strong>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="profileBannerOutlet" class="text-lg sm:text-xl font-extrabold text-white">Toko Mebel Berkah</h2>
+                <span class="text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+                  <i class="fa-solid fa-circle-check mr-1"></i>KYC Terverifikasi
+                </span>
               </div>
-              <span class="text-[10px] font-semibold bg-white/10 text-slate-200 px-3 py-1 rounded-xl">
-                Koridor: Hub Yogyakarta
-              </span>
+              <p class="text-xs font-mono text-gold-400 mt-1">ID Mitra: AV-JOG-001 • Level: Gold Virtual Agent</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Bergabung sejak 12 Januari 2026 • Wilayah Hub Yogyakarta</p>
             </div>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-left sm:text-right shrink-0">
+            <span class="text-[10px] text-slate-300 block">Hak Skema Margin</span>
+            <strong class="text-sm font-extrabold text-gold-400">30% Profit Bersih</strong>
+            <span class="text-[10px] text-emerald-300 block">20% Komisi + 10% Fee</span>
           </div>
         </div>
 
-        <!-- Grid 2 Kolom (Tablet & Desktop) untuk Data Personal & Data Outlet -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- Kolom Kiri (6/12): Form Data Personal Pemilik / Penanggung Jawab -->
+          <!-- Kolom Kiri (6/12): Form Data Personal Pemilik Outlet -->
           <div class="lg:col-span-6 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 class="font-extrabold text-sm sm:text-base text-navy-900 flex items-center gap-2">
                   <i class="fa-solid fa-id-card text-gold-600"></i> Data Personal Pemilik Agen
                 </h3>
-                <p class="text-[11px] text-slate-500">Informasi identitas penanggung jawab resmi akun virtual</p>
+                <p class="text-[11px] text-slate-500">Data identitas resmi penanggung jawab titik agen virtual</p>
               </div>
-              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                Valid
-              </span>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Aktif</span>
             </div>
 
-            <form id="profilePersonalForm" onsubmit="saveProfileData(event)" class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap Pemilik *</label>
-                <input id="profOwnerName" type="text" required value="Hendra Wijaya Kusuma" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
-              </div>
-
+            <form onsubmit="saveProfileChanges(event)" class="space-y-3 text-xs">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">NIK KTP (Terverifikasi)</label>
-                  <div class="relative">
-                    <input type="text" readonly value="340407••••••••0004" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono font-bold text-slate-600 cursor-not-allowed" />
-                    <i class="fa-solid fa-lock text-slate-400 text-xs absolute right-3.5 top-3.5"></i>
-                  </div>
+                  <label class="font-semibold text-slate-600 block mb-1">Nama Lengkap Pemilik *</label>
+                  <input id="profOwnerName" type="text" required value="Hendra Wijaya" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Peran / Status Akun</label>
-                  <input type="text" readonly value="Owner / Super Agen Virtual" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 cursor-not-allowed" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp Aktif *</label>
-                  <input id="profOwnerPhone" type="tel" required value="0812-3456-7890" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
+                  <label class="font-semibold text-slate-600 block mb-1">NIK KTP (Terverifikasi)</label>
+                  <input type="text" readonly value="3404071508880004" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 font-mono font-semibold text-slate-500 cursor-not-allowed" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Email Terdaftar *</label>
-                  <input id="profOwnerEmail" type="email" required value="mebelberkah.jogja@gmail.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
+                  <label class="font-semibold text-slate-600 block mb-1">Nomor WhatsApp Aktif *</label>
+                  <input id="profPhone" type="tel" required value="0812-3456-7890" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
                 </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Usaha / Outlet Co-Branding *</label>
-                <input id="profOutletInput" type="text" required value="Toko Mebel Berkah" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
+                <div>
+                  <label class="font-semibold text-slate-600 block mb-1">Alamat Email *</label>
+                  <input id="profEmail" type="email" required value="hendra.mebelberkah@gmail.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="font-semibold text-slate-600 block mb-1">Nama Usaha / Outlet Co-Branding *</label>
+                  <input id="profOutletName" type="text" required value="Toko Mebel Berkah" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-navy-900 focus:bg-white focus:border-navy-900 focus:outline-none" />
+                </div>
               </div>
 
               <div class="pt-2">
-                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
                   <i class="fa-solid fa-floppy-disk text-gold-400"></i>
                   <span>Simpan Perubahan Data Personal</span>
                 </button>
@@ -1419,6 +1406,46 @@
   </div>
 
   <!-- ====================================================================== -->
+  <!-- MODAL 5: KONFIRMASI PEMBATALAN RESI & REFUND SALDO DEPOSIT             -->
+  <!-- ====================================================================== -->
+  <div id="cancelResiModal" class="fixed inset-0 bg-navy-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl animate-fade-up space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-ban"></i>
+      </div>
+      <div class="text-center">
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
+          Sebelum Armada Pickup
+        </span>
+        <h3 class="font-extrabold text-base text-navy-900 mt-2">Batalkan Resi <span id="cancelTargetResiText" class="font-mono text-rose-600">SP-2026-8841</span>?</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Gunakan fitur ini jika terjadi salah input alamat atau perubahan ukuran paket sebelum kurir menjemput barang.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Refund Saldo Deposit (80%):</span>
+          <strong id="cancelRefundAmountText" class="text-emerald-700 font-extrabold">+ Rp 800.000</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Status Penjemputan:</span>
+          <strong class="text-navy-900">Dibatalkan Otomatis</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('cancelResiModal')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs py-3 rounded-xl transition">
+          Kembali
+        </button>
+        <button type="button" onclick="executeCancelResi()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-3 rounded-xl shadow-sm transition">
+          Ya, Batalkan & Refund
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
   <!-- LAYAR LOGIN AGEN VIRTUAL (MUNCUL SAAT USER MELAKUKAN LOGOUT)           -->
   <!-- ====================================================================== -->
   <div id="loginScreen" class="fixed inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 z-50 hidden items-center justify-center p-4">
@@ -1490,209 +1517,170 @@
       selectedService: 'Darat',
       selectedCourierIndex: 0,
       lastGeneratedResi: '',
+      isCurrentOrderSubmitted: false,
+      pendingCancelResi: '',
       topupAmount: 1000000,
       shipments: [
         {
-          resi: 'SP-2026-7712',
+          resi: 'SP-2026-8839',
           courier: 'Indah Logistik',
-          service: 'Darat',
+          service: 'Kargo Laut',
           origin: 'Jakarta',
           dest: 'Makassar',
-          receiver: 'Bpk. Rahmat Hidayat',
-          address: 'Jl. Veteran No. 12, Makassar',
-          item: '2 Unit Meja Makan Jati',
-          weight: 40,
-          koli: 2,
-          basePrice: 1000000,
-          customerFee: 100000,
-          customerPaid: 1100000,
-          agentCommission: 200000,
-          walletDeducted: 800000,
-          status: 'Terkirim',
-          pickup: 'Selesai Dijemput',
-          date: '12 Des 2026, 14:20'
+          item: '1 Set Sofa Ruang Tamu & Meja',
+          weight: '65 kg',
+          koli: 3,
+          sender: 'Budi Santoso (081344556677)',
+          receiver: 'Andi Tenri (085211223344)',
+          address: 'Jl. Boulevard Panakkukang Blok B12, Makassar',
+          customerPaid: 1787500,
+          depositCut: 1300000,
+          commissionEarned: 325000,
+          feeEarned: 162500,
+          pickupSchedule: 'Hari Ini • 16:00 - 18:00',
+          status: 'WAITING',
+          statusLabel: 'Menunggu Pickup',
+          time: 'Baru saja • Jadwal Jemput 16:00'
         },
         {
-          resi: 'SP-2026-7789',
+          resi: 'SP-2026-8810',
           courier: 'J&T Cargo',
-          service: 'Darat',
-          origin: 'Jakarta',
-          dest: 'Banjarmasin',
-          receiver: 'CV. Maju Jaya Interior',
-          address: 'Jl. Ahmad Yani Km 5, Banjarmasin',
-          item: '4 Kursi Teras Rotan',
-          weight: 30,
-          koli: 4,
-          basePrice: 600000,
-          customerFee: 60000,
-          customerPaid: 660000,
-          agentCommission: 120000,
-          walletDeducted: 480000,
-          status: 'Dalam Transit',
-          pickup: 'Selesai Dijemput',
-          date: '14 Des 2026, 10:15'
-        },
-        {
-          resi: 'SP-2026-7804',
-          courier: 'J&T Cargo',
-          service: 'Darat',
+          service: 'FastTrack',
           origin: 'Jakarta',
           dest: 'Pontianak',
-          receiver: 'Ibu Rina Kusuma',
-          address: 'Jl. Gajah Mada No. 88, Pontianak',
-          item: '1 Kasur Busa Orthopedic',
-          weight: 40,
+          item: 'Mesin Kopi Espresso Komersial',
+          weight: '42 kg',
           koli: 1,
-          basePrice: 600000,
-          customerFee: 60000,
-          customerPaid: 660000,
-          agentCommission: 120000,
-          walletDeducted: 480000,
-          status: 'Menunggu Pickup',
-          pickup: 'Hari Ini • 14:00 - 16:00',
-          date: '15 Des 2026, 09:30'
+          sender: 'Toko Kopi Nusantara (081299887766)',
+          receiver: 'Kevin Wijaya (085677889900)',
+          address: 'Jl. Gajah Mada No. 88, Pontianak Selatan',
+          customerPaid: 693000,
+          depositCut: 504000,
+          commissionEarned: 126000,
+          feeEarned: 63000,
+          pickupSchedule: 'Kemarin • 14:00 - 16:00',
+          status: 'TRANSIT',
+          statusLabel: 'Dalam Transit',
+          time: 'Kemarin • Tiba di Hub Pontianak'
+        },
+        {
+          resi: 'SP-2026-7712',
+          courier: 'J&T Cargo',
+          service: 'FastTrack',
+          origin: 'Jakarta',
+          dest: 'Banjarmasin',
+          item: 'Kasur Springbed King Size',
+          weight: '50 kg',
+          koli: 1,
+          sender: 'Hendra Wijaya (081234567890)',
+          receiver: 'Bpk. Rahmat Hidayat (081233445566)',
+          address: 'Jl. Ahmad Yani Km. 5, Banjarmasin',
+          customerPaid: 1100000,
+          depositCut: 800000,
+          commissionEarned: 200000,
+          feeEarned: 100000,
+          pickupSchedule: '2 Hari Lalu • 10:00 - 12:00',
+          status: 'DELIVERED',
+          statusLabel: 'Terkirim (e-POD)',
+          time: '12 Des • Diterima Bpk. Rahmat'
         }
       ],
       walletHistory: [
-        {
-          title: 'Resi SP-2026-7804 (J&T Cargo)',
-          subtitle: 'Potong Deposit 80% • Cuan: Komisi Rp 120rb + Fee Rp 60rb',
-          amount: -480000,
-          totalAgentProfit: 180000,
-          type: 'debit',
-          time: '15 Des 2026, 09:30'
-        },
-        {
-          title: 'Resi SP-2026-7789 (J&T Cargo)',
-          subtitle: 'Potong Deposit 80% • Cuan: Komisi Rp 120rb + Fee Rp 60rb',
-          amount: -480000,
-          totalAgentProfit: 180000,
-          type: 'debit',
-          time: '14 Des 2026, 10:15'
-        },
-        {
-          title: 'Top Up Saldo Deposit via QRIS',
-          subtitle: 'Saldo Prabayar Aman Terisi Otomatis',
-          amount: 1500000,
-          totalAgentProfit: 0,
-          type: 'credit',
-          time: '13 Des 2026, 16:00'
-        }
+        { title: 'Transaksi Resi #SP-2026-8839 (Indah Logistik)', time: 'Hari Ini, 13:15', amount: -1300000, profit: '+Rp 487.500 Cuan (20% + 10%)' },
+        { title: 'Top Up Saldo Deposit via QRIS Instan', time: 'Kemarin, 09:40', amount: 2500000, profit: 'Deposit Masuk' },
+        { title: 'Transaksi Resi #SP-2026-8810 (J&T Cargo)', time: 'Kemarin, 15:20', amount: -504000, profit: '+Rp 189.000 Cuan (20% + 10%)' },
+        { title: 'Transaksi Resi #SP-2026-7712 (J&T Cargo)', time: '12 Des, 11:05', amount: -800000, profit: '+Rp 300.000 Cuan (20% + 10%)' }
       ]
     };
 
-    // Data Single Rate Super Paket & Vendor Optimal sesuai SKEMA_PROFIT_MARGIN.pdf
     const singleRateTable = {
-      'Makassar':    { ratePerKg: 25000, eta: '4-6 Hari', optimalVendorId: 'indah' },
-      'Manado':      { ratePerKg: 27000, eta: '5-7 Hari', optimalVendorId: 'jnt' },
-      'Mamuju':      { ratePerKg: 20000, eta: '4-6 Hari', optimalVendorId: 'indah' },
-      'Pontianak':   { ratePerKg: 15000, eta: '3-4 Hari', optimalVendorId: 'jnt' },
-      'Banjarmasin': { ratePerKg: 20000, eta: '3-4 Hari', optimalVendorId: 'jnt' },
-      'Palembang':   { ratePerKg: 6500,  eta: '2-3 Hari', optimalVendorId: 'indah' },
-      'Surabaya':    { ratePerKg: 4500,  eta: '1-2 Hari', optimalVendorId: 'sentral' }
+      'Makassar': { rate: 25000, optimalVendor: 'Indah Logistik', backupVendor: 'J&T Cargo', etaBase: '4–6 Hari' },
+      'Manado': { rate: 27000, optimalVendor: 'J&T Cargo', backupVendor: 'Indah Logistik', etaBase: '5–7 Hari' },
+      'Mamuju': { rate: 20000, optimalVendor: 'Indah Logistik', backupVendor: 'J&T Cargo', etaBase: '4–6 Hari' },
+      'Pontianak': { rate: 15000, optimalVendor: 'J&T Cargo', backupVendor: 'Indah Logistik', etaBase: '3–5 Hari' },
+      'Banjarmasin': { rate: 20000, optimalVendor: 'J&T Cargo', backupVendor: 'Indah Logistik', etaBase: '3–5 Hari' },
+      'Palembang': { rate: 6500, optimalVendor: 'Baraka Express', backupVendor: 'Indah Logistik', etaBase: '2–3 Hari' },
+      'Surabaya': { rate: 4500, optimalVendor: 'Wahana Express', backupVendor: 'SAP Express', etaBase: '1–2 Hari' }
     };
 
-    // 7 Mitra Ekspedisi Terintegrasi
-    const partnerCouriers = [
-      { id: 'indah', name: 'Indah Logistik', tag: 'Spesialis Laut & Kargo Berat', rateFactor: 1.0 },
-      { id: 'jnt', name: 'J&T Cargo', tag: 'FastTrack & Pickup Cepat', rateFactor: 1.0 },
-      { id: 'sentral', name: 'Sentral Cargo', tag: 'Kargo Darat Antar Pulau', rateFactor: 1.0 },
-      { id: 'baraka', name: 'Baraka Express', tag: 'Jalur Darat Ekonomis', rateFactor: 0.98 },
-      { id: 'lion', name: 'Lion Parcel', tag: 'JagoPack / Ekspres', rateFactor: 1.04 },
-      { id: 'wahana', name: 'Wahana Express', tag: 'Kargo Ritel Hemat', rateFactor: 0.96 },
-      { id: 'sap', name: 'SAP Express', tag: 'Prioritas Korporat', rateFactor: 1.02 }
+    const courierPartners = [
+      { id: 'indah', name: 'Indah Logistik', tag: 'Spesialis Kargo Besar & Laut', etaMod: 0, rateFactor: 1.00, color: 'bg-amber-600' },
+      { id: 'jnt', name: 'J&T Cargo', tag: 'FastTrack Kargo Prioritas', etaMod: -1, rateFactor: 1.00, color: 'bg-red-600' },
+      { id: 'lion', name: 'Lion Parcel', tag: 'JagoPack / BigPack Udara', etaMod: -2, rateFactor: 1.08, color: 'bg-rose-700' },
+      { id: 'sentral', name: 'Sentral Cargo', tag: 'Kargo Antar Pulau & Proyek', etaMod: 0, rateFactor: 1.03, color: 'bg-blue-700' },
+      { id: 'baraka', name: 'Baraka Express', tag: 'Kargo Darat Jawa–Sumatra', etaMod: 0, rateFactor: 0.98, color: 'bg-emerald-700' },
+      { id: 'wahana', name: 'Wahana Express', tag: 'Ekonomis Ritel & Koli', etaMod: 1, rateFactor: 0.96, color: 'bg-sky-700' },
+      { id: 'sap', name: 'SAP Express', tag: 'Distribusi Kota & Kabupaten', etaMod: 0, rateFactor: 1.02, color: 'bg-indigo-700' }
     ];
+
+    let calculatedOptions = [];
+    let currentTrackingFilter = 'ALL';
 
     function formatRupiah(num) {
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
     }
 
-    function showToast(message, type = 'success') {
+    function showToast(msg, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      const bgClass = type === 'error' ? 'bg-red-600 text-white' : 'bg-navy-900 text-white border border-gold-500';
-      const icon = type === 'error' ? 'fa-circle-exclamation text-white' : 'fa-circle-check text-gold-400';
+      const bgClass = type === 'error' ? 'bg-red-600' : 'bg-navy-900 border border-gold-500/40';
+      const iconClass = type === 'error' ? 'fa-circle-exclamation text-white' : 'fa-circle-check text-gold-400';
 
-      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 animate-fade-up pointer-events-auto`;
-      toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${message}</span>`;
+      toast.className = `${bgClass} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-fade-up pointer-events-auto`;
+      toast.innerHTML = `<i class="fa-solid ${iconClass} text-sm"></i><span>${msg}</span>`;
       container.appendChild(toast);
 
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
       }, 3200);
     }
 
-    // 2. NAVIGASI TAB MULTI-DEVICE (MOBILE BOTTOM BAR & DESKTOP SIDEBAR)
+    // 2. NAVIGASI TAB RESPONSIVE (MOBILE BOTTOM NAV & DESKTOP SIDEBAR)
     const pageMeta = {
-      kirim: {
-        title: 'Buat Kiriman & Penerbit Resi Otomatis',
-        subtitle: 'Kalkulator volume otomatis, perbandingan 7 mitra kargo, dan margin agen 30%'
-      },
-      tracking: {
-        title: 'Live Tracking & Bukti Serah Terima (e-POD)',
-        subtitle: 'Pelacakan status multi-kurir real-time serta arsip foto & tanda tangan digital'
-      },
-      komisi: {
-        title: 'Skema Komisi Mitra & Simulator Profit',
-        subtitle: 'Transparansi komisi 20% + insentif fee customer 10% (Total Keuntungan Agen 30%)'
-      },
-      riwayat: {
-        title: 'Riwayat Transaksi & Mutasi Saldo Prabayar',
-        subtitle: 'Laporan pemotongan saldo deposit 80%, akumulasi profit, dan top up saldo'
-      },
-      profil: {
-        title: 'Profil Agen Virtual & Pengaturan Akun',
-        subtitle: 'Identitas outlet co-branding, data personal pemilik, fasilitas titik pickup, dan keamanan akun'
-      }
+      kirim: { title: 'Buat Kiriman & Penerbit Resi Otomatis', sub: 'Kalkulator volume otomatis, perbandingan 7 mitra kargo, dan margin agen 30%' },
+      tracking: { title: 'Live Tracking & Bukti Serah Terima (e-POD)', sub: 'Pantau status armada pickup, perjalanan transit, dan bukti e-POD digital' },
+      komisi: { title: 'Skema Komisi Mitra & Simulator Profit', sub: 'Transparansi pembagian 20% komisi mitra + 10% insentif fee customer' },
+      riwayat: { title: 'Riwayat Saldo Deposit & Mutasi Komisi', sub: 'Catatan arus kas prabayar aman tanpa risiko piutang' },
+      profil: { title: 'Profil Agen Virtual & Pengaturan Akun', sub: 'Kelola data personal pemilik outlet, lokasi pickup, rekening, dan keamanan sesi' }
     };
 
     function switchTab(tabName) {
       ['kirim', 'tracking', 'komisi', 'riwayat', 'profil'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
-
-        // Reset Mobile Bottom Nav
-        const mobBtn = document.getElementById(`mob-nav-${t}`);
-        if (mobBtn) {
-          mobBtn.classList.remove('active', 'text-navy-900', 'font-bold');
-          mobBtn.classList.add('text-slate-400', 'font-semibold');
-          mobBtn.querySelector('i').classList.remove('text-gold-600');
-        }
-
-        // Reset Desktop Sidebar Nav
-        const deskBtn = document.getElementById(`desk-nav-${t}`);
-        if (deskBtn) {
-          deskBtn.classList.remove('bg-gold-500', 'text-navy-900', 'font-bold', 'shadow-sm');
-          deskBtn.classList.add('text-slate-300', 'font-semibold', 'hover:bg-white/5', 'hover:text-white');
-        }
       });
-
       document.getElementById(`view-${tabName}`).classList.remove('hidden');
 
-      // Activate Mobile Button
+      if (pageMeta[tabName]) {
+        document.getElementById('desktopPageTitle').textContent = pageMeta[tabName].title;
+        document.getElementById('desktopPageSubtitle').textContent = pageMeta[tabName].sub;
+      }
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        btn.classList.remove('active', 'text-navy-900', 'font-bold');
+        btn.classList.add('text-slate-400', 'font-semibold');
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.remove('text-gold-600');
+      });
       const activeMob = document.getElementById(`mob-nav-${tabName}`);
       if (activeMob) {
         activeMob.classList.add('active', 'text-navy-900', 'font-bold');
         activeMob.classList.remove('text-slate-400', 'font-semibold');
-        activeMob.querySelector('i').classList.add('text-gold-600');
+        const activeIcon = activeMob.querySelector('i');
+        if (activeIcon) activeIcon.classList.add('text-gold-600');
       }
 
-      // Activate Desktop Button
+      document.querySelectorAll('.desk-nav-btn').forEach(btn => {
+        btn.classList.remove('bg-gold-500', 'text-navy-900', 'font-bold', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:bg-white/5', 'hover:text-white', 'font-semibold');
+      });
       const activeDesk = document.getElementById(`desk-nav-${tabName}`);
       if (activeDesk) {
         activeDesk.classList.add('bg-gold-500', 'text-navy-900', 'font-bold', 'shadow-sm');
-        activeDesk.classList.remove('text-slate-300', 'font-semibold', 'hover:bg-white/5', 'hover:text-white');
+        activeDesk.classList.remove('text-slate-300', 'hover:bg-white/5', 'hover:text-white', 'font-semibold');
       }
 
-      // Update Desktop Header Title
-      if (pageMeta[tabName]) {
-        document.getElementById('desktopPageTitle').textContent = pageMeta[tabName].title;
-        document.getElementById('desktopPageSubtitle').textContent = pageMeta[tabName].subtitle;
-      }
-
-      if (tabName === 'tracking') renderShipments('ALL');
-      if (tabName === 'riwayat') renderWalletHistory();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1702,6 +1690,7 @@
       document.querySelectorAll('.quick-route-btn').forEach(b => b.classList.remove('active'));
       if (btnElement) btnElement.classList.add('active');
       appState.selectedCourierIndex = 0;
+      resetBookingButtonState();
       calculateRates();
       showToast(`Rute ${origin} → ${dest} dipilih (Vendor optimal otomatis terpilih).`);
     }
@@ -1716,73 +1705,60 @@
 
       const divisor = service === 'Udara' ? 6000 : 4000;
       document.getElementById('divisorInfo').textContent = `Pembagi Vol: /${divisor.toLocaleString('id-ID')}`;
+      resetBookingButtonState();
       calculateRates();
     }
-
-    let calculatedOptions = [];
 
     function calculateRates() {
       const origin = document.getElementById('originCity').value;
       const dest = document.getElementById('destCity').value;
-      const actualWeight = Math.max(1, parseFloat(document.getElementById('actualWeight').value) || 1);
+      const actual = Math.max(1, parseFloat(document.getElementById('actualWeight').value) || 1);
       const p = Math.max(0, parseFloat(document.getElementById('dimP').value) || 0);
       const l = Math.max(0, parseFloat(document.getElementById('dimL').value) || 0);
       const t = Math.max(0, parseFloat(document.getElementById('dimT').value) || 0);
 
       const divisor = appState.selectedService === 'Udara' ? 6000 : 4000;
       const volWeight = Math.ceil((p * l * t) / divisor);
-      const chargeableWeight = Math.max(actualWeight, volWeight);
+      const chargeableWeight = Math.max(actual, volWeight);
 
       document.getElementById('volumetricWeightDisplay').textContent = `${volWeight} kg`;
       document.getElementById('chargeableWeightDisplay').textContent = `${chargeableWeight} kg`;
 
+      const routeInfo = singleRateTable[dest] || { rate: 12000, optimalVendor: 'Indah Logistik', etaBase: '3–5 Hari' };
+      const hubMultiplier = origin === 'Yogyakarta' ? 1.05 : 1.0;
+
       let serviceMult = 1.0;
-      if (appState.selectedService === 'Laut') serviceMult = 0.85;
-      if (appState.selectedService === 'Udara') serviceMult = 1.85;
-      if (appState.selectedService === 'Trucking') serviceMult = 1.25;
+      if (appState.selectedService === 'Laut') serviceMult = 0.90;
+      if (appState.selectedService === 'Udara') serviceMult = 1.45;
+      if (appState.selectedService === 'Trucking') serviceMult = 1.15;
 
-      const routeInfo = singleRateTable[dest] || { ratePerKg: 15000, eta: '3-5 Hari', optimalVendorId: 'indah' };
+      let list = courierPartners.map(c => {
+        const isOptimal = c.name === routeInfo.optimalVendor;
+        const effectiveFactor = isOptimal ? 1.0 : c.rateFactor;
+        const basePrice = Math.round((routeInfo.rate * chargeableWeight * hubMultiplier * serviceMult * effectiveFactor) / 500) * 500;
 
-      const sortedCouriers = [...partnerCouriers].sort((a, b) => {
-        if (a.id === routeInfo.optimalVendorId) return -1;
-        if (b.id === routeInfo.optimalVendorId) return 1;
-        return 0;
-      });
-
-      calculatedOptions = sortedCouriers.map(courier => {
-        let basePrice = Math.round((chargeableWeight * routeInfo.ratePerKg * serviceMult * courier.rateFactor) / 500) * 500;
-        if (appState.selectedService === 'Trucking') {
-          basePrice = Math.max(basePrice, 1500000);
-        }
-
-        // Skema Profit Agen (30% = 20% Komisi Mitra + 10% Insentif Fee Customer)
+        const agentCommission = Math.round(basePrice * 0.20);
         const customerFee = Math.round(basePrice * 0.10);
         const totalCustomerPay = basePrice + customerFee;
-        const agentCommission = Math.round(basePrice * 0.20);
-        const walletDeduction = basePrice - agentCommission;
+        const depositDeducted = basePrice - agentCommission;
         const totalDirectProfit = agentCommission + customerFee;
 
-        const isOptimal = courier.id === routeInfo.optimalVendorId;
-        let etaText = routeInfo.eta;
-        if (appState.selectedService === 'Udara') etaText = '1-2 Hari';
-        else if (appState.selectedService === 'Laut') etaText = '6-9 Hari';
-
         return {
-          ...courier,
-          origin,
-          dest,
-          service: appState.selectedService,
-          chargeableWeight,
+          ...c,
+          isOptimal,
           basePrice,
+          agentCommission,
           customerFee,
           totalCustomerPay,
-          agentCommission,
-          walletDeduction,
+          depositDeducted,
           totalDirectProfit,
-          isOptimal,
-          etaText
+          chargeableWeight,
+          eta: appState.selectedService === 'Udara' ? '1–2 Hari' : routeInfo.etaBase
         };
       });
+
+      list.sort((a, b) => (b.isOptimal ? 1 : 0) - (a.isOptimal ? 1 : 0));
+      calculatedOptions = list;
 
       renderCourierCards();
       updateBookingPanel(appState.selectedCourierIndex);
@@ -1790,33 +1766,33 @@
 
     function renderCourierCards() {
       const container = document.getElementById('courierListContainer');
-      container.innerHTML = calculatedOptions.map((item, idx) => {
+      container.innerHTML = calculatedOptions.map((c, idx) => {
         const isSelected = idx === appState.selectedCourierIndex;
         return `
-          <div onclick="selectCourierOption(${idx})" class="cursor-pointer rounded-2xl p-3.5 transition border ${isSelected ? 'bg-amber-50/70 border-gold-500 ring-2 ring-gold-400/50 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300'} space-y-2">
+          <div onclick="selectCourierOption(${idx})" class="cursor-pointer rounded-2xl p-3.5 border-2 transition ${isSelected ? 'border-navy-900 bg-amber-50/50 shadow-xs' : 'border-slate-200/80 bg-white hover:border-slate-300'}">
             <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-extrabold text-sm text-navy-900">${item.name}</span>
-                  ${item.isOptimal
-                    ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gold-500 text-navy-900"><i class="fa-solid fa-star mr-0.5"></i>Optimal</span>`
-                    : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${item.tag}</span>`
-                  }
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl ${c.color} text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                  ${c.name.substring(0, 2).toUpperCase()}
                 </div>
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  ETA: <strong class="text-slate-700">${item.etaText}</strong> • Berat Ditagih: <strong>${item.chargeableWeight} kg</strong>
-                </p>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h4 class="font-extrabold text-xs sm:text-sm text-navy-900">${c.name}</h4>
+                    ${c.isOptimal ? '<span class="text-[9px] font-extrabold bg-gold-500 text-navy-900 px-2 py-0.5 rounded-full"><i class="fa-solid fa-crown mr-0.5"></i>Vendor Optimal</span>' : ''}
+                  </div>
+                  <p class="text-[11px] text-slate-500">${c.tag} • ETA ${c.eta}</p>
+                </div>
               </div>
               <div class="text-right shrink-0">
-                <span class="text-[9px] font-bold uppercase text-slate-400 block">Tagih Customer</span>
-                <strong class="text-sm font-extrabold text-navy-900 font-display">${formatRupiah(item.totalCustomerPay)}</strong>
+                <span class="text-[10px] text-slate-400 block">Tagih Customer</span>
+                <strong class="text-xs sm:text-sm font-extrabold text-navy-900">${formatRupiah(c.totalCustomerPay)}</strong>
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px]">
-              <span class="text-slate-600">Potong Saldo: <strong class="text-navy-900">${formatRupiah(item.walletDeduction)}</strong></span>
-              <span class="text-emerald-700 font-extrabold">
-                <i class="fa-solid fa-coins text-gold-600 mr-1"></i>Cuan Agen: +${formatRupiah(item.totalDirectProfit)}
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-600">Potong Saldo (80%): <strong class="text-navy-900">${formatRupiah(c.depositDeducted)}</strong></span>
+              <span class="font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+                Cuan Agen (30%): +${formatRupiah(c.totalDirectProfit)}
               </span>
             </div>
           </div>
@@ -1826,73 +1802,199 @@
 
     function selectCourierOption(idx) {
       appState.selectedCourierIndex = idx;
+      resetBookingButtonState();
       renderCourierCards();
       updateBookingPanel(idx);
-      // Pada layar HP, scroll halus ke form penerbit resi
       if (window.innerWidth < 768) {
         document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
     function updateBookingPanel(idx) {
-      const selected = calculatedOptions[idx] || calculatedOptions[0];
-      if (!selected) return;
+      const c = calculatedOptions[idx] || calculatedOptions[0];
+      if (!c) return;
+
+      const origin = document.getElementById('originCity').value;
+      const dest = document.getElementById('destCity').value;
 
       document.getElementById('selectedCourierBanner').innerHTML = `
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400">Mitra Terpilih • ${selected.service}</span>
-          <h4 class="text-base font-extrabold mt-0.5">${selected.name}</h4>
-          <p class="text-[11px] text-slate-300">${selected.origin} → ${selected.dest} (${selected.chargeableWeight} kg • ETA ${selected.etaText})</p>
+          <span class="text-[10px] text-gold-400 font-bold uppercase tracking-wider">Mitra Terpilih • ${appState.selectedService}</span>
+          <p class="text-sm font-extrabold">${c.name}</p>
+          <p class="text-[11px] text-slate-300">${origin} → ${dest} (${c.chargeableWeight} kg • ETA ${c.eta})</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-400 text-lg shrink-0">
-          <i class="fa-solid fa-truck-fast"></i>
+        <div class="text-right">
+          <span class="text-[10px] text-emerald-300 block">Profit Agen (30%)</span>
+          <strong class="text-base font-extrabold text-emerald-400">+${formatRupiah(c.totalDirectProfit)}</strong>
         </div>
       `;
 
       document.getElementById('paymentBreakdownBox').innerHTML = `
         <div class="flex justify-between text-slate-300">
           <span>Tarif Dasar Ongkir (100%):</span>
-          <span>${formatRupiah(selected.basePrice)}</span>
+          <strong>${formatRupiah(c.basePrice)}</strong>
         </div>
         <div class="flex justify-between text-emerald-400">
           <span>Insentif Fee Customer (+10%):</span>
-          <span>+ ${formatRupiah(selected.customerFee)}</span>
+          <strong>+ ${formatRupiah(c.customerFee)}</strong>
         </div>
-        <div class="flex justify-between font-bold text-white pt-1.5 border-t border-navy-800">
-          <span>Tagih ke Customer (110%):</span>
-          <span>${formatRupiah(selected.totalCustomerPay)}</span>
+        <div class="flex justify-between border-t border-white/10 pt-1.5 text-white">
+          <span class="font-bold">Tagih ke Customer (110%):</span>
+          <strong class="text-sm font-extrabold">${formatRupiah(c.totalCustomerPay)}</strong>
         </div>
-        <div class="flex justify-between text-gold-400 pt-1">
+        <div class="flex justify-between text-gold-400">
           <span>Share Komisi Mitra (20%):</span>
-          <span>- ${formatRupiah(selected.agentCommission)}</span>
+          <strong>- ${formatRupiah(c.agentCommission)}</strong>
         </div>
-        <div class="flex justify-between pt-2 border-t border-navy-700 text-sm font-extrabold text-amber-300">
+        <div class="flex justify-between border-t border-white/10 pt-1.5 text-amber-300 font-bold">
           <span>Potong Saldo Deposit (80%):</span>
-          <span>${formatRupiah(selected.walletDeduction)}</span>
+          <strong class="text-sm font-extrabold">${formatRupiah(c.depositDeducted)}</strong>
         </div>
-        <div class="bg-emerald-950/90 border border-emerald-500/40 rounded-lg p-2 mt-1 flex justify-between items-center text-emerald-300 font-extrabold">
+        <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-lg px-2.5 py-1.5 mt-1 flex justify-between items-center text-emerald-300 font-extrabold">
           <span>Total Cuan Bersih Agen (30%):</span>
-          <span>+ ${formatRupiah(selected.totalDirectProfit)}</span>
+          <span>+ ${formatRupiah(c.totalDirectProfit)}</span>
         </div>
       `;
     }
 
-    // 4. PENERBIT RESI OTOMATIS & POTONG SALDO DEPOSIT
+    // 4. PENERBIT RESI OTOMATIS & PEMBATALAN RESI (ANTI DOUBLE-DEDUCTION + REFUND)
+    function renderBookingActionButtons() {
+      const container = document.getElementById('bookingActionContainer');
+      if (!container) return;
+
+      const latestShipment = appState.shipments.find(s => s.resi === appState.lastGeneratedResi);
+
+      if (appState.isCurrentOrderSubmitted && latestShipment && latestShipment.status === 'WAITING') {
+        container.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openModal('resiModal')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition active:scale-[0.99]">
+              <i class="fa-solid fa-file-invoice"></i>
+              <span>Lihat Resi</span>
+            </button>
+            <button type="button" onclick="promptCancelResi('${appState.lastGeneratedResi}')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition active:scale-[0.99]">
+              <i class="fa-solid fa-ban"></i>
+              <span>Batalkan Resi</span>
+            </button>
+          </div>
+          <button type="button" onclick="startNewOrder()" class="w-full bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-plus"></i>
+            <span>Buat Kiriman Baru</span>
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <button type="submit" id="submitBookingBtn" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-extrabold text-sm py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <i class="fa-solid fa-print"></i>
+            <span>Potong Saldo & Terbitkan Resi</span>
+          </button>
+        `;
+      }
+    }
+
+    function resetBookingButtonState() {
+      if (appState.isCurrentOrderSubmitted) {
+        appState.isCurrentOrderSubmitted = false;
+        renderBookingActionButtons();
+      }
+    }
+
+    function startNewOrder() {
+      appState.isCurrentOrderSubmitted = false;
+      appState.lastGeneratedResi = '';
+      renderBookingActionButtons();
+      document.getElementById('itemName').value = '';
+      document.getElementById('receiverName').value = '';
+      document.getElementById('receiverPhone').value = '';
+      document.getElementById('receiverAddress').value = '';
+      document.getElementById('itemName').focus();
+      showToast('Formulir siap untuk transaksi pengiriman baru.');
+    }
+
+    function promptCancelResi(resiNumber) {
+      const shipment = appState.shipments.find(s => s.resi === resiNumber);
+      if (!shipment) return;
+
+      if (shipment.status !== 'WAITING') {
+        showToast('Resi tidak dapat dibatalkan karena paket sudah dalam perjalanan.', 'error');
+        return;
+      }
+
+      appState.pendingCancelResi = resiNumber;
+      document.getElementById('cancelTargetResiText').textContent = resiNumber;
+      document.getElementById('cancelRefundAmountText').textContent = `+ ${formatRupiah(shipment.depositCut)}`;
+      openModal('cancelResiModal');
+    }
+
+    function executeCancelResi() {
+      const resiNumber = appState.pendingCancelResi;
+      const idx = appState.shipments.findIndex(s => s.resi === resiNumber);
+      if (idx === -1) return;
+
+      const shipment = appState.shipments[idx];
+      if (shipment.status !== 'WAITING') {
+        closeModal('cancelResiModal');
+        showToast('Gagal membatalkan: Status paket sudah berubah.', 'error');
+        return;
+      }
+
+      // Refund saldo deposit agen (80%) dan batalkan akumulasi komisi/fee
+      appState.walletBalance += shipment.depositCut;
+      appState.totalCommission = Math.max(0, appState.totalCommission - (shipment.commissionEarned || 0));
+      appState.totalCustomerFee = Math.max(0, appState.totalCustomerFee - (shipment.feeEarned || 0));
+      appState.resiCount = Math.max(0, appState.resiCount - 1);
+
+      shipment.status = 'CANCELLED';
+      shipment.statusLabel = 'Dibatalkan Agen';
+      shipment.time = 'Dibatalkan • Saldo Deposit Direfund';
+
+      appState.walletHistory.unshift({
+        title: `Refund Pembatalan Resi #${resiNumber} (${shipment.courier})`,
+        time: 'Baru saja',
+        amount: shipment.depositCut,
+        profit: 'Saldo Dikembalikan 100%'
+      });
+
+      if (appState.lastGeneratedResi === resiNumber) {
+        appState.isCurrentOrderSubmitted = false;
+        appState.lastGeneratedResi = '';
+        renderBookingActionButtons();
+      }
+
+      closeModal('cancelResiModal');
+      updateAllBalances();
+      renderShipments(currentTrackingFilter);
+      renderWalletHistory();
+      showToast(`Resi ${resiNumber} dibatalkan. Saldo ${formatRupiah(shipment.depositCut)} telah dikembalikan.`);
+    }
+
     function submitBooking(e) {
       e.preventDefault();
+
+      if (appState.isCurrentOrderSubmitted) {
+        openModal('resiModal');
+        return;
+      }
+
       const courier = calculatedOptions[appState.selectedCourierIndex] || calculatedOptions[0];
       if (!courier) return;
 
-      if (appState.walletBalance < courier.walletDeduction) {
-        showToast('Saldo Deposit tidak mencukupi! Silakan Top Up terlebih dahulu.', 'error');
+      if (appState.walletBalance < courier.depositDeducted) {
+        showToast('Saldo Prabayar tidak mencukupi! Silakan Top Up terlebih dahulu.', 'error');
         openTopupModal();
         return;
       }
 
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      appState.walletBalance -= courier.depositDeducted;
+      appState.totalCommission += courier.agentCommission;
+      appState.totalCustomerFee += courier.customerFee;
+      appState.resiCount += 1;
+
+      const randomNum = Math.floor(8840 + Math.random() * 1100);
       const resiNumber = `SP-2026-${randomNum}`;
       appState.lastGeneratedResi = resiNumber;
 
+      const origin = document.getElementById('originCity').value;
+      const dest = document.getElementById('destCity').value;
       const itemName = document.getElementById('itemName').value;
       const itemKoli = document.getElementById('itemKoli').value;
       const senderName = document.getElementById('senderName').value;
@@ -1902,51 +2004,45 @@
       const receiverAddress = document.getElementById('receiverAddress').value;
       const pickupSchedule = document.getElementById('pickupSchedule').value;
 
-      appState.walletBalance -= courier.walletDeduction;
-      appState.totalCommission += courier.agentCommission;
-      appState.totalCustomerFee += courier.customerFee;
-      appState.resiCount += 1;
-
-      const nowStr = '15 Des 2026, 01:58';
-
       appState.shipments.unshift({
         resi: resiNumber,
         courier: courier.name,
-        service: courier.service,
-        origin: courier.origin,
-        dest: courier.dest,
-        receiver: receiverName,
-        address: receiverAddress,
+        service: `Kargo ${appState.selectedService}`,
+        origin,
+        dest,
         item: itemName,
-        weight: courier.chargeableWeight,
+        weight: `${courier.chargeableWeight} kg`,
         koli: itemKoli,
-        basePrice: courier.basePrice,
-        customerFee: courier.customerFee,
+        sender: `${senderName} (${senderPhone})`,
+        receiver: `${receiverName} (${receiverPhone})`,
+        address: receiverAddress,
         customerPaid: courier.totalCustomerPay,
-        agentCommission: courier.agentCommission,
-        walletDeducted: courier.walletDeduction,
-        status: 'Menunggu Pickup',
-        pickup: pickupSchedule,
-        date: nowStr
+        depositCut: courier.depositDeducted,
+        commissionEarned: courier.agentCommission,
+        feeEarned: courier.customerFee,
+        pickupSchedule,
+        status: 'WAITING',
+        statusLabel: 'Menunggu Pickup',
+        time: `Baru saja • ${pickupSchedule}`
       });
 
       appState.walletHistory.unshift({
-        title: `Resi ${resiNumber} (${courier.name})`,
-        subtitle: `Potong Deposit 80% • Cuan: Komisi ${formatRupiah(courier.agentCommission)} + Fee ${formatRupiah(courier.customerFee)}`,
-        amount: -courier.walletDeduction,
-        totalAgentProfit: courier.totalDirectProfit,
-        type: 'debit',
-        time: nowStr
+        title: `Transaksi Resi #${resiNumber} (${courier.name})`,
+        time: 'Baru saja',
+        amount: -courier.depositDeducted,
+        profit: `+${formatRupiah(courier.totalDirectProfit)} Cuan (20% + 10%)`
       });
 
       updateAllBalances();
+      renderShipments(currentTrackingFilter);
+      renderWalletHistory();
 
-      // Isi Data Thermal Label (Privasi Margin Terjaga)
-      document.getElementById('labelCourierName').textContent = courier.name;
-      document.getElementById('labelServiceType').textContent = `KARGO ${courier.service.toUpperCase()}`;
+      // Isi Data ke Label Thermal Resi (Hanya tampil total tagihan pelanggan)
+      document.getElementById('labelCourierName').textContent = courier.name.toUpperCase();
+      document.getElementById('labelServiceType').textContent = `KARGO ${appState.selectedService.toUpperCase()}`;
       document.getElementById('labelResiNumber').textContent = resiNumber;
-      document.getElementById('labelOrigin').textContent = courier.origin.toUpperCase();
-      document.getElementById('labelDest').textContent = courier.dest.toUpperCase();
+      document.getElementById('labelOrigin').textContent = origin.toUpperCase();
+      document.getElementById('labelDest').textContent = dest.toUpperCase();
       document.getElementById('labelSender').textContent = `${senderName} (${senderPhone})`;
       document.getElementById('labelReceiver').textContent = `${receiverName} (${receiverPhone})`;
       document.getElementById('labelAddress').textContent = receiverAddress;
@@ -1956,91 +2052,137 @@
       document.getElementById('labelCustomerPaid').textContent = formatRupiah(courier.totalCustomerPay);
       document.getElementById('labelPickup').textContent = pickupSchedule;
 
+      // Ubah tombol menjadi Lihat Resi / Batalkan Resi
+      appState.isCurrentOrderSubmitted = true;
+      renderBookingActionButtons();
+
       openModal('resiModal');
       showToast(`Resi ${resiNumber} terbit! Profit bersih Anda: ${formatRupiah(courier.totalDirectProfit)}.`);
     }
 
-    function updateAllBalances() {
-      const combinedProfit = appState.totalCommission + appState.totalCustomerFee;
-      document.getElementById('sidebarBalanceDisplay').textContent = formatRupiah(appState.walletBalance);
-      document.getElementById('mobileWalletDisplay').textContent = formatRupiah(appState.walletBalance);
-      document.getElementById('topCommDisplay').textContent = formatRupiah(appState.totalCommission);
-      document.getElementById('topFeeDisplay').textContent = formatRupiah(appState.totalCustomerFee);
-      document.getElementById('sidebarTotalProfit').textContent = formatRupiah(combinedProfit);
-      document.getElementById('mobCombinedProfit').textContent = formatRupiah(combinedProfit);
-      document.getElementById('sidebarTotalResi').textContent = `${appState.resiCount} Resi`;
-      document.getElementById('mobResiCount').textContent = `${appState.resiCount} Resi`;
-      document.getElementById('deskTrackBadge').textContent = appState.shipments.length;
+    function viewExistingResi(resiNumber) {
+      const s = appState.shipments.find(item => item.resi === resiNumber);
+      if (!s) return;
+
+      document.getElementById('labelCourierName').textContent = s.courier.toUpperCase();
+      document.getElementById('labelServiceType').textContent = s.service.toUpperCase();
+      document.getElementById('labelResiNumber').textContent = s.resi;
+      document.getElementById('labelOrigin').textContent = s.origin.toUpperCase();
+      document.getElementById('labelDest').textContent = s.dest.toUpperCase();
+      document.getElementById('labelSender').textContent = s.sender;
+      document.getElementById('labelReceiver').textContent = s.receiver;
+      document.getElementById('labelAddress').textContent = s.address;
+      document.getElementById('labelItem').textContent = s.item;
+      document.getElementById('labelWeight').textContent = s.weight;
+      document.getElementById('labelKoli').textContent = s.koli;
+      document.getElementById('labelCustomerPaid').textContent = formatRupiah(s.customerPaid);
+      document.getElementById('labelPickup').textContent = s.pickupSchedule;
+      appState.lastGeneratedResi = s.resi;
+
+      openModal('resiModal');
     }
 
-    // 5. LIVE TRACKING & e-POD
-    function filterTracking(status, btn) {
+    // 5. LIVE TRACKING & BUKTI SERAH TERIMA (e-POD)
+    function filterTracking(status, btnEl) {
+      currentTrackingFilter = status;
       document.querySelectorAll('.track-filter-btn').forEach(b => {
         b.classList.remove('active');
       });
-      if (btn) {
-        btn.classList.add('active');
+      if (btnEl) {
+        btnEl.classList.add('active');
       }
       renderShipments(status);
     }
 
-    function renderShipments(filterStatus = 'ALL') {
-      const container = document.getElementById('shipmentListContainer');
-      const filtered = filterStatus === 'ALL'
+    function renderShipments(filter) {
+      const container = document.getElementById('shipmentTrackingList');
+      const filtered = filter === 'ALL'
         ? appState.shipments
-        : appState.shipments.filter(s => s.status === filterStatus);
+        : appState.shipments.filter(s => s.status === filter);
+
+      const badgeDesk = document.getElementById('deskTrackBadge');
+      if (badgeDesk) badgeDesk.textContent = appState.shipments.filter(s => s.status !== 'CANCELLED').length;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200">Belum ada resi pada status ini.</div>`;
+        container.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-200">Tidak ada resi pada status ini.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map((s) => {
-        let badgeStyle = 'bg-amber-100 text-amber-800 border-amber-300';
-        let iconStatus = 'fa-clock';
-        if (s.status === 'Dalam Transit') {
-          badgeStyle = 'bg-blue-100 text-blue-800 border-blue-300';
-          iconStatus = 'fa-truck-moving';
-        } else if (s.status === 'Terkirim') {
-          badgeStyle = 'bg-emerald-100 text-emerald-800 border-emerald-300';
-          iconStatus = 'fa-circle-check';
-        }
+      container.innerHTML = filtered.map(s => {
+        let badgeColor = 'bg-amber-100 text-amber-800';
+        if (s.status === 'TRANSIT') badgeColor = 'bg-sky-100 text-sky-800';
+        if (s.status === 'DELIVERED') badgeColor = 'bg-emerald-100 text-emerald-800';
+        if (s.status === 'CANCELLED') badgeColor = 'bg-rose-100 text-rose-800';
 
-        const totalProfit = s.agentCommission + s.customerFee;
-
-        let actionBtn = '';
-        if (s.status === 'Terkirim') {
-          actionBtn = `<button onclick="openEpodModal('${s.resi}', '${s.receiver}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition"><i class="fa-solid fa-file-signature"></i> Bukti e-POD</button>`;
+        let actionButtons = '';
+        if (s.status === 'WAITING') {
+          actionButtons = `
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="viewExistingResi('${s.resi}')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-[11px] py-2 px-2 rounded-xl flex items-center justify-center gap-1">
+                <i class="fa-solid fa-file-invoice"></i> Detail Resi
+              </button>
+              <button onclick="promptCancelResi('${s.resi}')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] py-2 px-2 rounded-xl flex items-center justify-center gap-1 transition">
+                <i class="fa-solid fa-ban"></i> Batalkan
+              </button>
+            </div>
+            <button onclick="advanceShipmentStatus('${s.resi}')" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-[11px] py-2 px-3 rounded-xl flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-forward-step text-gold-400"></i> Simulasi Armada Pickup
+            </button>
+          `;
+        } else if (s.status === 'TRANSIT') {
+          actionButtons = `
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="viewExistingResi('${s.resi}')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-[11px] py-2 px-2 rounded-xl flex items-center justify-center gap-1">
+                <i class="fa-solid fa-file-invoice"></i> Detail Resi
+              </button>
+              <button onclick="advanceShipmentStatus('${s.resi}')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-[11px] py-2 px-2 rounded-xl flex items-center justify-center gap-1">
+                <i class="fa-solid fa-check text-gold-400"></i> Selesaikan e-POD
+              </button>
+            </div>
+          `;
+        } else if (s.status === 'DELIVERED') {
+          actionButtons = `
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="viewExistingResi('${s.resi}')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-[11px] py-2 px-2 rounded-xl flex items-center justify-center gap-1">
+                <i class="fa-solid fa-file-invoice"></i> Detail Resi
+              </button>
+              <button onclick="openEpodModal('${s.resi}', '${s.receiver}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] py-2 px-2 rounded-xl flex items-center justify-center gap-1">
+                <i class="fa-solid fa-file-signature"></i> Bukti e-POD
+              </button>
+            </div>
+          `;
         } else {
-          actionBtn = `<button onclick="advanceShipmentStatus('${s.resi}')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition"><i class="fa-solid fa-forward-step text-gold-600"></i> Update Status</button>`;
+          actionButtons = `
+            <div class="bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold py-2 px-3 rounded-xl text-center">
+              <i class="fa-solid fa-rotate-left mr-1"></i>Dana Deposit ${formatRupiah(s.depositCut)} Dikembalikan
+            </div>
+          `;
         }
 
         return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border ${s.status === 'CANCELLED' ? 'border-rose-200/80 opacity-85' : 'border-slate-200'} flex flex-col justify-between space-y-3">
             <div class="space-y-2.5">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-start justify-between gap-2">
                 <div>
-                  <span class="font-mono font-extrabold text-xs text-navy-900">${s.resi}</span>
-                  <span class="text-[11px] font-bold text-slate-400 ml-1.5">• ${s.courier}</span>
+                  <span class="font-mono font-extrabold text-xs text-navy-900 ${s.status === 'CANCELLED' ? 'line-through text-slate-400' : ''}">${s.resi}</span>
+                  <span class="text-[11px] text-slate-400 block">${s.courier} • ${s.service}</span>
                 </div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
-                  <i class="fa-solid ${iconStatus} mr-1"></i>${s.status}
-                </span>
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${badgeColor}">${s.statusLabel}</span>
               </div>
 
-              <div>
-                <p class="font-extrabold text-sm text-navy-900">${s.origin} <i class="fa-solid fa-arrow-right text-gold-600 mx-1 text-xs"></i> ${s.dest}</p>
-                <p class="text-xs text-slate-500 mt-0.5">${s.item} (${s.weight} kg • ${s.koli} Koli)</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">Penerima: ${s.receiver}</p>
+              <div class="bg-slate-50 rounded-xl p-2.5 text-xs space-y-1">
+                <div class="flex items-center justify-between font-bold text-navy-900">
+                  <span>${s.origin}</span>
+                  <i class="fa-solid fa-arrow-right text-gold-600 text-[10px]"></i>
+                  <span>${s.dest}</span>
+                </div>
+                <p class="text-[11px] text-slate-600 truncate">${s.item} (${s.weight})</p>
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
-              <div>
-                <span class="text-[10px] text-slate-400 block">Profit Agen (30%)</span>
-                <strong class="text-xs font-extrabold text-emerald-600">+${formatRupiah(totalProfit)}</strong>
-              </div>
-              ${actionBtn}
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <span class="text-[10px] text-slate-500 font-medium block">${s.time}</span>
+              ${actionButtons}
             </div>
           </div>
         `;
@@ -2048,17 +2190,24 @@
     }
 
     function advanceShipmentStatus(resi) {
-      const shipment = appState.shipments.find(s => s.resi === resi);
-      if (!shipment) return;
+      const item = appState.shipments.find(s => s.resi === resi);
+      if (!item) return;
 
-      if (shipment.status === 'Menunggu Pickup') {
-        shipment.status = 'Dalam Transit';
-        showToast(`Armada ${shipment.courier} telah menjemput paket ${resi}!`);
-      } else if (shipment.status === 'Dalam Transit') {
-        shipment.status = 'Terkirim';
-        showToast(`Paket ${resi} telah TERKIRIM! Bukti e-POD siap dilihat.`);
+      if (item.status === 'WAITING') {
+        item.status = 'TRANSIT';
+        item.statusLabel = 'Dalam Transit';
+        item.time = 'Baru saja • Armada sudah menjemput barang';
+        if (appState.lastGeneratedResi === resi) {
+          renderBookingActionButtons();
+        }
+        showToast(`Status resi ${resi} diperbarui menjadi Dalam Transit.`);
+      } else if (item.status === 'TRANSIT') {
+        item.status = 'DELIVERED';
+        item.statusLabel = 'Terkirim (e-POD)';
+        item.time = 'Baru saja • Paket diterima & e-POD terbit';
+        showToast(`Paket ${resi} terkirim! Bukti foto & tanda tangan e-POD siap dilihat.`);
       }
-      renderShipments('ALL');
+      renderShipments(currentTrackingFilter);
     }
 
     function openEpodModal(resi, receiver) {
@@ -2067,131 +2216,106 @@
       openModal('epodModal');
     }
 
-    // 6. SIMULATOR PROFIT AGEN (SESUAI SKEMA_PROFIT_MARGIN.pdf)
+    // 6. SIMULATOR PROFIT & RIWAYAT DOMPET
     function updateProfitSimulator(val) {
-      const base = parseInt(val, 10) || 1000000;
-      const totalDisc = Math.round(base * 0.40);         // 40% Diskon Total
-      const internalProfit = Math.round(base * 0.20);    // 20% Profit Internal
-      const agentCommission = Math.round(base * 0.20);   // 20% Share Mitra
-      const feeCustomer = Math.round(base * 0.10);       // 10% Insentif Fee Customer
-      const customerPay = base + feeCustomer;            // 110% Tagih Customer
-      const walletDeduct = base - agentCommission;       // 80% Potong Saldo Deposit
-      const totalNetProfit = agentCommission + feeCustomer; // 30% Total Cuan Agen
+      const base = parseInt(val, 10);
+      const fee = Math.round(base * 0.10);
+      const custPay = base + fee;
+      const comm = Math.round(base * 0.20);
+      const deposit = base - comm;
+      const totalProfit = comm + fee;
 
-      document.getElementById('simBaseAmountDisplay').textContent = formatRupiah(base);
+      document.getElementById('simBaseDisplay').textContent = formatRupiah(base);
       document.getElementById('simRowBase').textContent = formatRupiah(base);
-      document.getElementById('simRowTotalDisc').textContent = formatRupiah(totalDisc);
-      document.getElementById('simRowInternalProfit').textContent = formatRupiah(internalProfit);
-      document.getElementById('simRowComm').textContent = formatRupiah(agentCommission);
-      document.getElementById('simRowFee').textContent = `+ ${formatRupiah(feeCustomer)}`;
-      document.getElementById('simRowCustPay').textContent = formatRupiah(customerPay);
-      document.getElementById('simRowDeduct').textContent = `- ${formatRupiah(walletDeduct)}`;
-      document.getElementById('simRowNetProfit').textContent = formatRupiah(totalNetProfit);
+      document.getElementById('simRowFee').textContent = `+ ${formatRupiah(fee)}`;
+      document.getElementById('simRowCustPay').textContent = formatRupiah(custPay);
+      document.getElementById('simRowComm').textContent = `- ${formatRupiah(comm)}`;
+      document.getElementById('simRowDeposit').textContent = formatRupiah(deposit);
+      document.getElementById('simRowTotalProfit').textContent = formatRupiah(totalProfit);
     }
 
-    // 7. RIWAYAT MUTASI & TOP UP
-    function renderWalletHistory() {
-      const container = document.getElementById('walletHistoryContainer');
-      container.innerHTML = appState.walletHistory.map(item => {
-        const isCredit = item.type === 'credit';
-        const iconBg = isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-navy-900/10 text-navy-900';
-        const icon = isCredit ? 'fa-arrow-down' : 'fa-receipt';
-        const amountColor = isCredit ? 'text-emerald-600' : 'text-navy-900';
-        const prefix = isCredit ? '+' : '-';
+    function updateAllBalances() {
+      const combinedProfit = appState.totalCommission + appState.totalCustomerFee;
+      const formattedWallet = formatRupiah(appState.walletBalance);
+      const formattedProfit = formatRupiah(combinedProfit);
 
+      document.getElementById('mobileWalletDisplay').textContent = formattedWallet;
+      document.getElementById('sidebarBalanceDisplay').textContent = formattedWallet;
+
+      document.getElementById('topCommDisplay').textContent = formatRupiah(appState.totalCommission);
+      document.getElementById('topFeeDisplay').textContent = formatRupiah(appState.totalCustomerFee);
+
+      document.getElementById('mobCombinedProfit').textContent = formattedProfit;
+      document.getElementById('mobResiCount').textContent = `${appState.resiCount} Resi`;
+
+      document.getElementById('sidebarTotalProfit').textContent = formattedProfit;
+      document.getElementById('sidebarTotalResi').textContent = `${appState.resiCount} Resi`;
+
+      document.getElementById('recapCommDisplay').textContent = formatRupiah(appState.totalCommission);
+      document.getElementById('recapFeeDisplay').textContent = formatRupiah(appState.totalCustomerFee);
+      document.getElementById('recapTotalProfitDisplay').textContent = formattedProfit;
+    }
+
+    function renderWalletHistory() {
+      const container = document.getElementById('walletHistoryList');
+      container.innerHTML = appState.walletHistory.map(h => {
+        const isCredit = h.amount > 0;
         return `
-          <div class="py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl ${iconBg} flex items-center justify-center shrink-0 text-xs">
-                <i class="fa-solid ${icon}"></i>
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl ${isCredit ? 'bg-emerald-100 text-emerald-700' : 'bg-navy-900 text-gold-400'} flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid ${isCredit ? 'fa-arrow-down' : 'fa-box'}"></i>
               </div>
-              <div>
-                <p class="text-xs sm:text-sm font-bold text-navy-900 leading-tight">${item.title}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">${item.subtitle}</p>
-                <span class="text-[10px] text-slate-400">${item.time}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-navy-900 truncate">${h.title}</p>
+                <span class="text-[10px] text-slate-400">${h.time} • <strong class="text-emerald-700">${h.profit}</strong></span>
               </div>
             </div>
-            <div class="text-right shrink-0">
-              <strong class="text-xs sm:text-sm font-extrabold ${amountColor} block">${prefix}${formatRupiah(Math.abs(item.amount))}</strong>
-              ${item.totalAgentProfit > 0 ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">+Cuan ${formatRupiah(item.totalAgentProfit)}</span>` : ''}
-            </div>
+            <strong class="text-xs font-extrabold shrink-0 ${isCredit ? 'text-emerald-600' : 'text-navy-900'}">
+              ${isCredit ? '+' : ''}${formatRupiah(h.amount)}
+            </strong>
           </div>
         `;
       }).join('');
     }
 
+    // 7. TOP UP MODAL, PROFIL & LOGOUT HANDLERS
     function openTopupModal() {
       openModal('topupModal');
     }
 
-    function setTopupAmount(amt, btn) {
+    function setTopupAmount(amt, btnEl) {
       appState.topupAmount = amt;
       document.getElementById('selectedTopupText').textContent = formatRupiah(amt);
       document.querySelectorAll('.topup-amt-btn').forEach(b => {
         b.classList.remove('active');
       });
-      if (btn) {
-        btn.classList.add('active');
+      if (btnEl) {
+        btnEl.classList.add('active');
       }
     }
 
     function confirmTopup() {
-      const method = document.querySelector('input[name="payMethod"]:checked').value;
       appState.walletBalance += appState.topupAmount;
       appState.walletHistory.unshift({
-        title: `Top Up Saldo Deposit via ${method}`,
-        subtitle: 'Saldo Prabayar Aman Terisi Otomatis',
+        title: `Top Up Saldo Deposit via Gateway`,
+        time: 'Baru saja',
         amount: appState.topupAmount,
-        totalAgentProfit: 0,
-        type: 'credit',
-        time: '15 Des 2026, Baru saja'
+        profit: 'Deposit Masuk'
       });
-
       updateAllBalances();
       renderWalletHistory();
       closeModal('topupModal');
       showToast(`Top Up ${formatRupiah(appState.topupAmount)} berhasil masuk ke Saldo Prabayar!`);
     }
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function copyResiNumber() {
-      const resi = appState.lastGeneratedResi || 'SP-2026-8841';
-      const tempInput = document.createElement('input');
-      tempInput.value = resi;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast(`Nomor resi ${resi} berhasil disalin!`);
-    }
-
-    function printThermalLabel() {
-      showToast('Mengirim format label 100x150mm ke Printer Thermal...');
-    }
-
-    // 8. FUNGSI SIMPAN PROFIL & ALUR LOGOUT / LOGIN KEMBALI
-    function saveProfileData(e) {
+    function saveProfileChanges(e) {
       e.preventDefault();
-      const newOutlet = document.getElementById('profOutletInput').value.trim() || 'Toko Mebel Berkah';
-      const newOwner = document.getElementById('profOwnerName').value.trim() || 'Hendra Wijaya Kusuma';
-
-      document.getElementById('profileHeroOutlet').textContent = newOutlet;
-      document.getElementById('sidebarOutletName').textContent = newOutlet;
-      document.getElementById('headerOutletName').textContent = newOutlet;
-      document.getElementById('senderName').value = newOwner;
-
-      showToast(`Data profil "${newOutlet}" berhasil diperbarui!`);
+      const outletName = document.getElementById('profOutletName').value.trim() || 'Toko Mebel Berkah';
+      document.getElementById('sidebarOutletName').textContent = outletName;
+      document.getElementById('headerOutletName').textContent = outletName;
+      document.getElementById('profileBannerOutlet').textContent = outletName;
+      showToast('Data personal & profil outlet berhasil diperbarui!');
     }
 
     function openLogoutModal() {
@@ -2200,19 +2324,41 @@
 
     function confirmLogout() {
       closeModal('logoutModal');
-      const loginEl = document.getElementById('loginScreen');
-      loginEl.classList.remove('hidden');
-      loginEl.classList.add('flex');
+      const loginScreen = document.getElementById('loginScreen');
+      loginScreen.classList.remove('hidden');
+      loginScreen.classList.add('flex');
       showToast('Anda telah keluar dari akun Agen Virtual.');
     }
 
     function handleDemoLogin(e) {
       e.preventDefault();
-      const loginEl = document.getElementById('loginScreen');
-      loginEl.classList.add('hidden');
-      loginEl.classList.remove('flex');
+      const loginScreen = document.getElementById('loginScreen');
+      loginScreen.classList.add('hidden');
+      loginScreen.classList.remove('flex');
       switchTab('kirim');
       showToast('Selamat datang kembali, Toko Mebel Berkah (AV-JOG-001)!');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyResiNumber() {
+      const resi = document.getElementById('labelResiNumber').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(resi);
+      showToast(`Nomor resi ${resi} disalin ke clipboard!`);
+    }
+
+    function printThermalLabel() {
+      showToast('Mengirim perintah cetak ke Printer Thermal Bluetooth 80mm...');
     }
 
     // Inisialisasi Aplikasi
@@ -2222,6 +2368,14 @@
       renderWalletHistory();
       updateAllBalances();
       updateProfitSimulator(1000000);
+
+      ['originCity', 'destCity', 'actualWeight', 'dimP', 'dimL', 'dimT'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', resetBookingButtonState);
+          el.addEventListener('input', resetBookingButtonState);
+        }
+      });
     });
   </script>
 </body>
