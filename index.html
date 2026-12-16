@@ -266,7 +266,7 @@
         <div>
           <p id="sidebarBalanceDisplay" class="text-2xl font-extrabold font-display text-white tracking-tight">Rp 2.500.000</p>
           <p class="text-[11px] text-gold-400 font-semibold mt-1">
-            <i class="fa-solid fa-coins mr-1"></i>Margin Agen: 30% / Resi
+            <i class="fa-solid fa-coins mr-1"></i>Net Margin: 28,9% (Net PPN 1,1%)
           </p>
         </div>
         <button onclick="openTopupModal()" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-extrabold text-xs py-2.5 px-3 rounded-xl shadow transition active:scale-95 flex items-center justify-center gap-1.5">
@@ -288,25 +288,21 @@
         </span>
         <span id="deskTrackBadge" class="text-[10px] font-bold bg-white/10 text-white px-2 py-0.5 rounded-full">3</span>
       </button>
-      <button onclick="switchTab('komisi')" id="desk-nav-komisi" class="desk-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition">
-        <i class="fa-solid fa-sack-dollar w-5 text-center text-emerald-400"></i>
-        <span>Skema & Simulator Profit</span>
-      </button>
       <button onclick="switchTab('riwayat')" id="desk-nav-riwayat" class="desk-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition">
         <i class="fa-solid fa-clock-rotate-left w-5 text-center text-sky-400"></i>
         <span>Riwayat Transaksi</span>
       </button>
       <button onclick="switchTab('profil')" id="desk-nav-profil" class="desk-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white transition">
         <i class="fa-solid fa-user-gear w-5 text-center text-amber-400"></i>
-        <span>Profil & Pengaturan</span>
+        <span>Profil & Skema Profit</span>
       </button>
     </nav>
 
     <!-- Ringkasan Performa & Tombol Logout di Bawah Sidebar -->
     <div class="p-4 m-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-2.5">
       <div class="flex justify-between text-slate-400">
-        <span>Total Profit Bulan Ini</span>
-        <strong id="sidebarTotalProfit" class="text-emerald-400 font-bold">Rp 2.220.000</strong>
+        <span>Profit Nett (Setelah PPN)</span>
+        <strong id="sidebarTotalProfit" class="text-emerald-400 font-bold">Rp 2.138.600</strong>
       </div>
       <div class="flex justify-between text-slate-400">
         <span>Total Resi Terbit</span>
@@ -368,20 +364,20 @@
         <!-- Judul Halaman Dinamis pada Desktop -->
         <div class="hidden lg:block">
           <h1 id="desktopPageTitle" class="text-xl font-extrabold text-navy-900">Buat Kiriman & Penerbit Resi Otomatis</h1>
-          <p id="desktopPageSubtitle" class="text-xs text-slate-500 mt-0.5">Kalkulator volume otomatis, perbandingan 7 mitra kargo, dan margin agen 30%</p>
+          <p id="desktopPageSubtitle" class="text-xs text-slate-500 mt-0.5">Kalkulator volume otomatis, perbandingan 7 mitra kargo, dan profit nett agen 28,9% (setelah PPN 1,1%)</p>
         </div>
 
         <!-- Profil Agen & Ringkasan KPI Header -->
         <div class="flex items-center gap-3">
           <div class="hidden sm:flex items-center gap-4 bg-white/10 lg:bg-slate-50 border border-white/15 lg:border-slate-200 px-3.5 py-2 rounded-xl text-xs">
             <div>
-              <span class="text-[10px] text-slate-300 lg:text-slate-500 block">Komisi Mitra (20%)</span>
-              <strong id="topCommDisplay" class="font-bold text-gold-400 lg:text-gold-700">Rp 1.480.000</strong>
+              <span class="text-[10px] text-slate-300 lg:text-slate-500 block">Komisi + Fee (30%)</span>
+              <strong id="topGrossDisplay" class="font-bold text-gold-400 lg:text-gold-700">Rp 2.220.000</strong>
             </div>
             <div class="h-6 w-px bg-white/15 lg:bg-slate-200"></div>
             <div>
-              <span class="text-[10px] text-slate-300 lg:text-slate-500 block">Fee Customer (+10%)</span>
-              <strong id="topFeeDisplay" class="font-bold text-emerald-400 lg:text-emerald-700">Rp 740.000</strong>
+              <span class="text-[10px] text-slate-300 lg:text-slate-500 block">PPN 1,1% Agen</span>
+              <strong id="topTaxDisplay" class="font-bold text-rose-400 lg:text-rose-600">- Rp 81.400</strong>
             </div>
           </div>
           <button onclick="switchTab('profil')" title="Buka Profil Agen" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 lg:bg-navy-900 lg:hover:bg-navy-800 text-white border border-white/15 px-3 py-1.5 rounded-full transition cursor-pointer">
@@ -410,7 +406,7 @@
               Rp 2.500.000
             </h2>
             <p class="text-[11px] text-emerald-700 font-bold mt-0.5">
-              <i class="fa-solid fa-coins text-gold-600 mr-1"></i>Keuntungan Agen: 20% Komisi + 10% Fee
+              <i class="fa-solid fa-coins text-gold-600 mr-1"></i>Profit Nett: 28,9% (30% - PPN 1,1%)
             </p>
           </div>
           <button onclick="openTopupModal()" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-extrabold text-xs px-4 py-3 rounded-xl shadow-sm flex flex-col items-center gap-1 transition active:scale-95 shrink-0">
@@ -421,8 +417,8 @@
 
         <div class="grid grid-cols-3 gap-2 pt-3 md:pt-0 md:pl-4 border-t md:border-t-0 md:border-l border-slate-100 text-center">
           <div class="bg-slate-50 rounded-xl p-2">
-            <span class="text-[10px] text-slate-500 block">Total Cuan (30%)</span>
-            <strong id="mobCombinedProfit" class="text-xs font-extrabold text-emerald-700">Rp 2.220.000</strong>
+            <span class="text-[10px] text-slate-500 block">Cuan Nett (-PPN)</span>
+            <strong id="mobCombinedProfit" class="text-xs font-extrabold text-emerald-700">Rp 2.138.600</strong>
           </div>
           <div class="bg-slate-50 rounded-xl p-2">
             <span class="text-[10px] text-slate-500 block">Resi Terbit</span>
@@ -578,7 +574,7 @@
               <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Pilih Mitra Ekspedisi (7 Partner Resmi)</h3>
                 <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                  Profit Agen 30%
+                  Nett 28,9% (-PPN 1,1%)
                 </span>
               </div>
               <div id="courierListContainer" class="space-y-2.5">
@@ -722,188 +718,7 @@
       </div>
 
       <!-- ================================================================== -->
-      <!-- VIEW 3: SKEMA KOMISI MITRA & SIMULATOR PROFIT AGEN                 -->
-      <!-- ================================================================== -->
-      <div id="view-komisi" class="hidden space-y-5 animate-fade-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-          <!-- Kolom Kiri (6/12): Breakdown Keuntungan & Simulator -->
-          <div class="lg:col-span-6 space-y-5">
-            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-5 shadow-md space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-navy-900 px-2.5 py-0.5 rounded-full">
-                    Struktur Komersial Resmi
-                  </span>
-                  <h2 class="font-extrabold text-lg mt-1.5">Keuntungan Langsung Agen: 30%</h2>
-                </div>
-                <div class="logo-seamless shrink-0">
-                  <img
-                    src="Logogram Super Paket_small.webp"
-                    alt="SUPER PAKET"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                    class="h-10 w-auto object-contain block"
-                  />
-                  <svg style="display:none;" class="h-10 w-auto" viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SUPER PAKET">
-                    <defs>
-                      <linearGradient id="spSilverCard" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="48%" stop-color="#E2E8F0"/>
-                        <stop offset="52%" stop-color="#94A3B8"/>
-                        <stop offset="100%" stop-color="#F8FAFC"/>
-                      </linearGradient>
-                      <linearGradient id="spGoldCard" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FDE68A"/>
-                        <stop offset="45%" stop-color="#F59E0B"/>
-                        <stop offset="85%" stop-color="#B45309"/>
-                        <stop offset="100%" stop-color="#FBBF24"/>
-                      </linearGradient>
-                    </defs>
-                    <g transform="skewX(-12) translate(22, 0)">
-                      <text x="2" y="54" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="52" letter-spacing="-1.5" fill="url(#spSilverCard)" stroke="#475569" stroke-width="0.9">SUPER</text>
-                      <polygon points="212,14 246,35 212,56 223,35" fill="url(#spGoldCard)" stroke="#B45309" stroke-width="0.8"/>
-                      <text x="22" y="102" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="50" letter-spacing="-1.5" fill="url(#spGoldCard)" stroke="#92400E" stroke-width="0.9">PAKET</text>
-                    </g>
-                    <path d="M 18 92 C 4 114, 58 122, 210 92 C 95 110, 26 108, 24 90 Z" fill="url(#spGoldCard)"/>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 pt-1">
-                <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
-                  <span class="text-[11px] text-gold-300 font-semibold block">1. Hak Komisi Mitra</span>
-                  <p class="text-2xl font-extrabold font-display text-white mt-0.5">20%</p>
-                  <p class="text-[11px] text-slate-300 mt-1">Alokasi diskon 40% dibagi rata 1:1 (20% Agen, 20% Platform).</p>
-                </div>
-                <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-3.5">
-                  <span class="text-[11px] text-emerald-300 font-semibold block">2. Insentif Fee Customer</span>
-                  <p class="text-2xl font-extrabold font-display text-emerald-300 mt-0.5">+10%</p>
-                  <p class="text-[11px] text-slate-200 mt-1">Pendapatan langsung dari layanan pelanggan di outlet Anda.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Simulator Perhitungan Rupiah Interaktif -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Simulator Keuntungan Transaksi Agen</h3>
-                <span class="text-xs font-bold text-gold-700 bg-amber-100 px-2.5 py-0.5 rounded-full">Geser Slider</span>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-xs mb-2">
-                  <span class="text-slate-500">Simulasi Nilai Ongkir Dasar:</span>
-                  <strong id="simBaseDisplay" class="text-navy-900 font-extrabold text-sm">Rp 1.000.000</strong>
-                </div>
-                <input id="simRange" type="range" min="100000" max="5000000" step="100000" value="1000000" oninput="updateProfitSimulator(this.value)" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
-                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
-                  <span>Rp 100.000</span>
-                  <span>Rp 2.500.000</span>
-                  <span>Rp 5.000.000</span>
-                </div>
-              </div>
-
-              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2 text-xs">
-                <div class="flex justify-between">
-                  <span class="text-slate-600">Tarif Dasar Ongkir (100%):</span>
-                  <strong id="simRowBase" class="text-navy-900">Rp 1.000.000</strong>
-                </div>
-                <div class="flex justify-between text-emerald-700">
-                  <span>Insentif Fee Customer (+10%):</span>
-                  <strong id="simRowFee">+ Rp 100.000</strong>
-                </div>
-                <div class="flex justify-between border-t border-slate-200 pt-2">
-                  <span class="font-bold text-navy-900">Total Tagih ke Customer (110%):</span>
-                  <strong id="simRowCustPay" class="font-extrabold text-navy-900">Rp 1.100.000</strong>
-                </div>
-                <div class="flex justify-between text-gold-700">
-                  <span>Share Komisi Mitra (20%):</span>
-                  <strong id="simRowComm">- Rp 200.000</strong>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-600">Saldo Deposit Agen Terpotong (80%):</span>
-                  <strong id="simRowDeposit" class="text-navy-900">Rp 800.000</strong>
-                </div>
-                <div class="flex justify-between items-center bg-emerald-600 text-white p-3 rounded-xl mt-2">
-                  <span class="font-bold">Total Keuntungan Bersih Agen (30%):</span>
-                  <strong id="simRowTotalProfit" class="font-extrabold text-base font-display">Rp 300.000</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kolom Kanan (6/12): Tabel Tarif Single Rate & Strategi Vendor -->
-          <div class="lg:col-span-6 space-y-5">
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="font-extrabold text-sm sm:text-base text-navy-900">Daftar Tarif "Single Rate" Rute Unggulan</h3>
-                <span class="text-[11px] font-bold text-navy-900 bg-slate-100 px-2.5 py-0.5 rounded-full">Asal: Jakarta</span>
-              </div>
-              <p class="text-xs text-slate-500">Pilih vendor rekomendasi sistem pada tiap rute untuk memperoleh margin maksimal.</p>
-
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs text-left border-collapse">
-                  <thead>
-                    <tr class="bg-navy-900 text-white">
-                      <th class="p-3 rounded-tl-xl">Kota Tujuan</th>
-                      <th class="p-3">Single Rate / kg</th>
-                      <th class="p-3">Vendor Optimal</th>
-                      <th class="p-3 rounded-tr-xl text-right">Cuan Agen (30%)</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100">
-                    <tr>
-                      <td class="p-3 font-bold text-navy-900">Makassar</td>
-                      <td class="p-3 font-bold">Rp 25.000/kg</td>
-                      <td class="p-3"><span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[11px]">Indah Logistik</span></td>
-                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 7.500/kg</td>
-                    </tr>
-                    <tr class="bg-slate-50/70">
-                      <td class="p-3 font-bold text-navy-900">Manado</td>
-                      <td class="p-3 font-bold">Rp 27.000/kg</td>
-                      <td class="p-3"><span class="bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded text-[11px]">J&T Cargo</span></td>
-                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 8.100/kg</td>
-                    </tr>
-                    <tr>
-                      <td class="p-3 font-bold text-navy-900">Mamuju</td>
-                      <td class="p-3 font-bold">Rp 20.000/kg</td>
-                      <td class="p-3"><span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded text-[11px]">Indah Logistik</span></td>
-                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 6.000/kg</td>
-                    </tr>
-                    <tr class="bg-slate-50/70">
-                      <td class="p-3 font-bold text-navy-900">Pontianak</td>
-                      <td class="p-3 font-bold">Rp 15.000/kg</td>
-                      <td class="p-3"><span class="bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded text-[11px]">J&T Cargo</span></td>
-                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 4.500/kg</td>
-                    </tr>
-                    <tr>
-                      <td class="p-3 font-bold text-navy-900">Banjarmasin</td>
-                      <td class="p-3 font-bold">Rp 20.000/kg</td>
-                      <td class="p-3"><span class="bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded text-[11px]">J&T Cargo</span></td>
-                      <td class="p-3 text-right font-extrabold text-emerald-700">Rp 6.000/kg</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2 text-xs">
-              <h4 class="font-extrabold text-amber-950 flex items-center gap-1.5">
-                <i class="fa-solid fa-lightbulb text-gold-600"></i> Panduan Pemilihan Vendor Optimal di Aplikasi
-              </h4>
-              <ul class="space-y-1.5 text-slate-700">
-                <li>• <strong>J&T Cargo (FastTrack):</strong> Prioritaskan untuk rute <em>Manado, Pontianak, & Banjarmasin</em>.</li>
-                <li>• <strong>Indah Logistik (Laut):</strong> Prioritaskan untuk rute <em>Makassar & Mamuju</em>.</li>
-                <li>• <strong>Lion Parcel (JagoPack):</strong> Opsi cadangan pengiriman ekspres darurat.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ================================================================== -->
-      <!-- VIEW 4: RIWAYAT SALDO DEPOSIT & MUTASI KOMISI                      -->
+      <!-- VIEW 3: RIWAYAT SALDO DEPOSIT & MUTASI KOMISI                      -->
       <!-- ================================================================== -->
       <div id="view-riwayat" class="hidden space-y-5 animate-fade-up">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -922,10 +737,15 @@
               </div>
             </div>
 
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center justify-between text-xs">
+              <span class="font-semibold text-rose-800"><i class="fa-solid fa-receipt mr-1.5"></i>Potongan Pajak PPN Agen (1,1%)</span>
+              <strong id="recapTaxDisplay" class="font-extrabold text-rose-700">- Rp 81.400</strong>
+            </div>
+
             <div class="bg-navy-900 text-white rounded-xl p-4 flex items-center justify-between">
               <div>
-                <span class="text-xs text-slate-300">Akumulasi Profit Bersih (30%)</span>
-                <p id="recapTotalProfitDisplay" class="text-xl font-extrabold font-display text-emerald-400 mt-0.5">Rp 2.220.000</p>
+                <span class="text-xs text-slate-300">Akumulasi Profit Bersih (Nett PPN)</span>
+                <p id="recapTotalProfitDisplay" class="text-xl font-extrabold font-display text-emerald-400 mt-0.5">Rp 2.138.600</p>
               </div>
               <button onclick="openTopupModal()" class="bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition">
                 + Isi Deposit
@@ -947,7 +767,7 @@
       </div>
 
       <!-- ================================================================== -->
-      <!-- VIEW 5: PROFIL AGEN VIRTUAL, DATA PERSONAL & LOGOUT                -->
+      <!-- VIEW 4: PROFIL AGEN VIRTUAL, SKEMA PROFIT & LOGOUT                 -->
       <!-- ================================================================== -->
       <div id="view-profil" class="hidden space-y-5 animate-fade-up">
 
@@ -969,9 +789,69 @@
             </div>
           </div>
           <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-left sm:text-right shrink-0">
-            <span class="text-[10px] text-slate-300 block">Hak Skema Margin</span>
-            <strong class="text-sm font-extrabold text-gold-400">30% Profit Bersih</strong>
-            <span class="text-[10px] text-emerald-300 block">20% Komisi + 10% Fee</span>
+            <span class="text-[10px] text-slate-300 block">Hak Skema Margin Bersih</span>
+            <strong class="text-sm font-extrabold text-gold-400">28,9% Profit Nett</strong>
+            <span class="text-[10px] text-emerald-300 block">30% Margin - PPN 1,1%</span>
+          </div>
+        </div>
+
+        <!-- KARTU STRUKTUR KOMERSIAL RESMI AGEN (DIGABUNGKAN DARI HALAMAN PROFIT) -->
+        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-5 shadow-md space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-gold-500 text-navy-900 px-2.5 py-0.5 rounded-full">
+                Struktur Komersial Resmi
+              </span>
+              <h3 class="font-extrabold text-base sm:text-lg mt-1.5">Skema Keuntungan Agen: 30% Margin - PPN 1,1%</h3>
+            </div>
+            <div class="logo-seamless shrink-0">
+              <img
+                src="Logogram Super Paket_small.webp"
+                alt="SUPER PAKET"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                class="h-10 w-auto object-contain block"
+              />
+              <svg style="display:none;" class="h-10 w-auto" viewBox="0 0 280 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SUPER PAKET">
+                <defs>
+                  <linearGradient id="spSilverCard" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="48%" stop-color="#E2E8F0"/>
+                    <stop offset="52%" stop-color="#94A3B8"/>
+                    <stop offset="100%" stop-color="#F8FAFC"/>
+                  </linearGradient>
+                  <linearGradient id="spGoldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE68A"/>
+                    <stop offset="45%" stop-color="#F59E0B"/>
+                    <stop offset="85%" stop-color="#B45309"/>
+                    <stop offset="100%" stop-color="#FBBF24"/>
+                  </linearGradient>
+                </defs>
+                <g transform="skewX(-12) translate(22, 0)">
+                  <text x="2" y="54" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="52" letter-spacing="-1.5" fill="url(#spSilverCard)" stroke="#475569" stroke-width="0.9">SUPER</text>
+                  <polygon points="212,14 246,35 212,56 223,35" fill="url(#spGoldCard)" stroke="#B45309" stroke-width="0.8"/>
+                  <text x="22" y="102" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="50" letter-spacing="-1.5" fill="url(#spGoldCard)" stroke="#92400E" stroke-width="0.9">PAKET</text>
+                </g>
+                <path d="M 18 92 C 4 114, 58 122, 210 92 C 95 110, 26 108, 24 90 Z" fill="url(#spGoldCard)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+              <span class="text-[11px] text-gold-300 font-semibold block">1. Hak Komisi Mitra</span>
+              <p class="text-2xl font-extrabold font-display text-white mt-0.5">20%</p>
+              <p class="text-[11px] text-slate-300 mt-1">Alokasi diskon 40% dibagi rata 1:1 (20% Agen, 20% Platform).</p>
+            </div>
+            <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-xl p-3.5">
+              <span class="text-[11px] text-emerald-300 font-semibold block">2. Insentif Fee Customer</span>
+              <p class="text-2xl font-extrabold font-display text-emerald-300 mt-0.5">+10%</p>
+              <p class="text-[11px] text-slate-200 mt-1">Pendapatan langsung dari layanan pelanggan di outlet Anda.</p>
+            </div>
+            <div class="bg-rose-500/20 border border-rose-400/30 rounded-xl p-3.5">
+              <span class="text-[11px] text-rose-200 font-semibold block">3. Pajak PPN Ditanggung Agen</span>
+              <p class="text-2xl font-extrabold font-display text-rose-300 mt-0.5">-1,1%</p>
+              <p class="text-[11px] text-slate-200 mt-1">Dipotong otomatis dari penghasilan transaksi (Profit Nett <strong>28,9%</strong>).</p>
+            </div>
           </div>
         </div>
 
@@ -1121,27 +1001,23 @@
     </main>
 
     <!-- ==================================================================== -->
-    <!-- BOTTOM NAVIGATION BAR (KHUSUS MOBILE & TABLET < 1024px - 5 MENU)       -->
+    <!-- BOTTOM NAVIGATION BAR (KHUSUS MOBILE & TABLET < 1024px - 4 MENU)       -->
     <!-- ==================================================================== -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-2 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
-      <button onclick="switchTab('kirim')" id="mob-nav-kirim" class="mob-nav-btn active flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-navy-900 font-bold">
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+      <button onclick="switchTab('kirim')" id="mob-nav-kirim" class="mob-nav-btn active flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-navy-900 font-bold">
         <i class="fa-solid fa-box-open text-base text-gold-600"></i>
         <span class="text-[10px]">Kiriman</span>
       </button>
-      <button onclick="switchTab('tracking')" id="mob-nav-tracking" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-slate-400 font-semibold relative">
+      <button onclick="switchTab('tracking')" id="mob-nav-tracking" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 font-semibold relative">
         <i class="fa-solid fa-truck-fast text-base"></i>
-        <span class="w-2 h-2 rounded-full bg-red-500 absolute top-1 right-2.5"></span>
+        <span class="w-2 h-2 rounded-full bg-red-500 absolute top-1 right-3"></span>
         <span class="text-[10px]">Tracking</span>
       </button>
-      <button onclick="switchTab('komisi')" id="mob-nav-komisi" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-slate-400 font-semibold">
-        <i class="fa-solid fa-sack-dollar text-base"></i>
-        <span class="text-[10px]">Profit</span>
-      </button>
-      <button onclick="switchTab('riwayat')" id="mob-nav-riwayat" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-slate-400 font-semibold">
+      <button onclick="switchTab('riwayat')" id="mob-nav-riwayat" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 font-semibold">
         <i class="fa-solid fa-clock-rotate-left text-base"></i>
         <span class="text-[10px]">Riwayat</span>
       </button>
-      <button onclick="switchTab('profil')" id="mob-nav-profil" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-2 rounded-xl text-slate-400 font-semibold">
+      <button onclick="switchTab('profil')" id="mob-nav-profil" class="mob-nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 font-semibold">
         <i class="fa-solid fa-circle-user text-base"></i>
         <span class="text-[10px]">Profil</span>
       </button>
@@ -1513,6 +1389,7 @@
       walletBalance: 2500000,
       totalCommission: 1480000, // Share Komisi Mitra (20% dari Tarif Dasar)
       totalCustomerFee: 740000, // Insentif Fee Customer (+10% dari Tarif Dasar)
+      totalPpnTax: 81400, // Pajak PPN 1,1% ditanggung agen dari penghasilan
       resiCount: 42,
       selectedService: 'Darat',
       selectedCourierIndex: 0,
@@ -1534,9 +1411,10 @@
           receiver: 'Andi Tenri (085211223344)',
           address: 'Jl. Boulevard Panakkukang Blok B12, Makassar',
           customerPaid: 1787500,
-          depositCut: 1300000,
+          depositCut: 1317875,
           commissionEarned: 325000,
           feeEarned: 162500,
+          ppnTax: 17875,
           pickupSchedule: 'Hari Ini • 16:00 - 18:00',
           status: 'WAITING',
           statusLabel: 'Menunggu Pickup',
@@ -1555,9 +1433,10 @@
           receiver: 'Kevin Wijaya (085677889900)',
           address: 'Jl. Gajah Mada No. 88, Pontianak Selatan',
           customerPaid: 693000,
-          depositCut: 504000,
+          depositCut: 510930,
           commissionEarned: 126000,
           feeEarned: 63000,
+          ppnTax: 6930,
           pickupSchedule: 'Kemarin • 14:00 - 16:00',
           status: 'TRANSIT',
           statusLabel: 'Dalam Transit',
@@ -1576,9 +1455,10 @@
           receiver: 'Bpk. Rahmat Hidayat (081233445566)',
           address: 'Jl. Ahmad Yani Km. 5, Banjarmasin',
           customerPaid: 1100000,
-          depositCut: 800000,
+          depositCut: 811000,
           commissionEarned: 200000,
           feeEarned: 100000,
+          ppnTax: 11000,
           pickupSchedule: '2 Hari Lalu • 10:00 - 12:00',
           status: 'DELIVERED',
           statusLabel: 'Terkirim (e-POD)',
@@ -1586,10 +1466,10 @@
         }
       ],
       walletHistory: [
-        { title: 'Transaksi Resi #SP-2026-8839 (Indah Logistik)', time: 'Hari Ini, 13:15', amount: -1300000, profit: '+Rp 487.500 Cuan (20% + 10%)' },
+        { title: 'Transaksi Resi #SP-2026-8839 (Indah Logistik)', time: 'Hari Ini, 13:15', amount: -1317875, profit: '+Rp 469.625 Nett (30% - PPN 1,1%)' },
         { title: 'Top Up Saldo Deposit via QRIS Instan', time: 'Kemarin, 09:40', amount: 2500000, profit: 'Deposit Masuk' },
-        { title: 'Transaksi Resi #SP-2026-8810 (J&T Cargo)', time: 'Kemarin, 15:20', amount: -504000, profit: '+Rp 189.000 Cuan (20% + 10%)' },
-        { title: 'Transaksi Resi #SP-2026-7712 (J&T Cargo)', time: '12 Des, 11:05', amount: -800000, profit: '+Rp 300.000 Cuan (20% + 10%)' }
+        { title: 'Transaksi Resi #SP-2026-8810 (J&T Cargo)', time: 'Kemarin, 15:20', amount: -510930, profit: '+Rp 182.070 Nett (30% - PPN 1,1%)' },
+        { title: 'Transaksi Resi #SP-2026-7712 (J&T Cargo)', time: '12 Des, 11:05', amount: -811000, profit: '+Rp 289.000 Nett (30% - PPN 1,1%)' }
       ]
     };
 
@@ -1636,21 +1516,21 @@
         setTimeout(() => toast.remove(), 250);
       }, 3200);
     }
-
-    // 2. NAVIGASI TAB RESPONSIVE (MOBILE BOTTOM NAV & DESKTOP SIDEBAR)
+    // 2. NAVIGASI TAB RESPONSIVE (MOBILE 4 MENU & DESKTOP SIDEBAR)
     const pageMeta = {
-      kirim: { title: 'Buat Kiriman & Penerbit Resi Otomatis', sub: 'Kalkulator volume otomatis, perbandingan 7 mitra kargo, dan margin agen 30%' },
+      kirim: { title: 'Buat Kiriman & Penerbit Resi Otomatis', sub: 'Kalkulator volume otomatis, perbandingan 7 mitra kargo, dan profit nett agen 28,9% (setelah PPN 1,1%)' },
       tracking: { title: 'Live Tracking & Bukti Serah Terima (e-POD)', sub: 'Pantau status armada pickup, perjalanan transit, dan bukti e-POD digital' },
-      komisi: { title: 'Skema Komisi Mitra & Simulator Profit', sub: 'Transparansi pembagian 20% komisi mitra + 10% insentif fee customer' },
       riwayat: { title: 'Riwayat Saldo Deposit & Mutasi Komisi', sub: 'Catatan arus kas prabayar aman tanpa risiko piutang' },
-      profil: { title: 'Profil Agen Virtual & Pengaturan Akun', sub: 'Kelola data personal pemilik outlet, lokasi pickup, rekening, dan keamanan sesi' }
+      profil: { title: 'Profil Agen Virtual & Skema Profit', sub: 'Kelola data personal pemilik outlet, skema komisi 30% (-PPN 1,1%), lokasi pickup, dan rekening' }
     };
 
     function switchTab(tabName) {
-      ['kirim', 'tracking', 'komisi', 'riwayat', 'profil'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
+      ['kirim', 'tracking', 'riwayat', 'profil'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        if (viewEl) viewEl.classList.add('hidden');
       });
-      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const targetView = document.getElementById(`view-${tabName}`);
+      if (targetView) targetView.classList.remove('hidden');
 
       if (pageMeta[tabName]) {
         document.getElementById('desktopPageTitle').textContent = pageMeta[tabName].title;
@@ -1739,9 +1619,11 @@
 
         const agentCommission = Math.round(basePrice * 0.20);
         const customerFee = Math.round(basePrice * 0.10);
+        const grossProfit = agentCommission + customerFee; // 30% dari Tarif Dasar
+        const ppnTax = Math.round(basePrice * 0.011); // Pajak PPN 1,1% ditanggung agen dari penghasilan
+        const totalNetProfit = grossProfit - ppnTax; // 28,9% Nett setelah PPN 1,1%
         const totalCustomerPay = basePrice + customerFee;
-        const depositDeducted = basePrice - agentCommission;
-        const totalDirectProfit = agentCommission + customerFee;
+        const depositDeducted = (basePrice - agentCommission) + ppnTax; // 80% + 1,1% PPN = 81,1%
 
         return {
           ...c,
@@ -1749,9 +1631,11 @@
           basePrice,
           agentCommission,
           customerFee,
+          grossProfit,
+          ppnTax,
+          totalNetProfit,
           totalCustomerPay,
           depositDeducted,
-          totalDirectProfit,
           chargeableWeight,
           eta: appState.selectedService === 'Udara' ? '1–2 Hari' : routeInfo.etaBase
         };
@@ -1790,9 +1674,9 @@
             </div>
 
             <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span class="text-slate-600">Potong Saldo (80%): <strong class="text-navy-900">${formatRupiah(c.depositDeducted)}</strong></span>
+              <span class="text-slate-600">Potong Saldo (81,1%): <strong class="text-navy-900">${formatRupiah(c.depositDeducted)}</strong></span>
               <span class="font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
-                Cuan Agen (30%): +${formatRupiah(c.totalDirectProfit)}
+                Cuan Nett (-PPN): +${formatRupiah(c.totalNetProfit)}
               </span>
             </div>
           </div>
@@ -1824,8 +1708,8 @@
           <p class="text-[11px] text-slate-300">${origin} → ${dest} (${c.chargeableWeight} kg • ETA ${c.eta})</p>
         </div>
         <div class="text-right">
-          <span class="text-[10px] text-emerald-300 block">Profit Agen (30%)</span>
-          <strong class="text-base font-extrabold text-emerald-400">+${formatRupiah(c.totalDirectProfit)}</strong>
+          <span class="text-[10px] text-emerald-300 block">Profit Nett (-PPN 1,1%)</span>
+          <strong class="text-base font-extrabold text-emerald-400">+${formatRupiah(c.totalNetProfit)}</strong>
         </div>
       `;
 
@@ -1846,13 +1730,17 @@
           <span>Share Komisi Mitra (20%):</span>
           <strong>- ${formatRupiah(c.agentCommission)}</strong>
         </div>
+        <div class="flex justify-between text-rose-400">
+          <span>Pajak PPN Ditanggung Agen (1,1%):</span>
+          <strong>+ ${formatRupiah(c.ppnTax)}</strong>
+        </div>
         <div class="flex justify-between border-t border-white/10 pt-1.5 text-amber-300 font-bold">
-          <span>Potong Saldo Deposit (80%):</span>
+          <span>Potong Saldo Deposit (80% + PPN):</span>
           <strong class="text-sm font-extrabold">${formatRupiah(c.depositDeducted)}</strong>
         </div>
         <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-lg px-2.5 py-1.5 mt-1 flex justify-between items-center text-emerald-300 font-extrabold">
-          <span>Total Cuan Bersih Agen (30%):</span>
-          <span>+ ${formatRupiah(c.totalDirectProfit)}</span>
+          <span>Total Cuan Bersih Agen (30% - PPN):</span>
+          <span>+ ${formatRupiah(c.totalNetProfit)}</span>
         </div>
       `;
     }
@@ -1936,11 +1824,11 @@
         showToast('Gagal membatalkan: Status paket sudah berubah.', 'error');
         return;
       }
-
-      // Refund saldo deposit agen (80%) dan batalkan akumulasi komisi/fee
+      // Refund saldo deposit agen (80% + PPN) dan batalkan akumulasi komisi/fee/pajak
       appState.walletBalance += shipment.depositCut;
       appState.totalCommission = Math.max(0, appState.totalCommission - (shipment.commissionEarned || 0));
       appState.totalCustomerFee = Math.max(0, appState.totalCustomerFee - (shipment.feeEarned || 0));
+      appState.totalPpnTax = Math.max(0, appState.totalPpnTax - (shipment.ppnTax || 0));
       appState.resiCount = Math.max(0, appState.resiCount - 1);
 
       shipment.status = 'CANCELLED';
@@ -1987,6 +1875,7 @@
       appState.walletBalance -= courier.depositDeducted;
       appState.totalCommission += courier.agentCommission;
       appState.totalCustomerFee += courier.customerFee;
+      appState.totalPpnTax += courier.ppnTax;
       appState.resiCount += 1;
 
       const randomNum = Math.floor(8840 + Math.random() * 1100);
@@ -2020,6 +1909,7 @@
         depositCut: courier.depositDeducted,
         commissionEarned: courier.agentCommission,
         feeEarned: courier.customerFee,
+        ppnTax: courier.ppnTax,
         pickupSchedule,
         status: 'WAITING',
         statusLabel: 'Menunggu Pickup',
@@ -2030,7 +1920,7 @@
         title: `Transaksi Resi #${resiNumber} (${courier.name})`,
         time: 'Baru saja',
         amount: -courier.depositDeducted,
-        profit: `+${formatRupiah(courier.totalDirectProfit)} Cuan (20% + 10%)`
+        profit: `+${formatRupiah(courier.totalNetProfit)} Nett (30% - PPN 1,1%)`
       });
 
       updateAllBalances();
@@ -2057,7 +1947,7 @@
       renderBookingActionButtons();
 
       openModal('resiModal');
-      showToast(`Resi ${resiNumber} terbit! Profit bersih Anda: ${formatRupiah(courier.totalDirectProfit)}.`);
+      showToast(`Resi ${resiNumber} terbit! Profit nett Anda (setelah PPN 1,1%): ${formatRupiah(courier.totalNetProfit)}.`);
     }
 
     function viewExistingResi(resiNumber) {
@@ -2216,44 +2106,29 @@
       openModal('epodModal');
     }
 
-    // 6. SIMULATOR PROFIT & RIWAYAT DOMPET
-    function updateProfitSimulator(val) {
-      const base = parseInt(val, 10);
-      const fee = Math.round(base * 0.10);
-      const custPay = base + fee;
-      const comm = Math.round(base * 0.20);
-      const deposit = base - comm;
-      const totalProfit = comm + fee;
-
-      document.getElementById('simBaseDisplay').textContent = formatRupiah(base);
-      document.getElementById('simRowBase').textContent = formatRupiah(base);
-      document.getElementById('simRowFee').textContent = `+ ${formatRupiah(fee)}`;
-      document.getElementById('simRowCustPay').textContent = formatRupiah(custPay);
-      document.getElementById('simRowComm').textContent = `- ${formatRupiah(comm)}`;
-      document.getElementById('simRowDeposit').textContent = formatRupiah(deposit);
-      document.getElementById('simRowTotalProfit').textContent = formatRupiah(totalProfit);
-    }
-
+    // 6. RIWAYAT DOMPET & PERHITUNGAN SALDO NETT PPN 1,1%
     function updateAllBalances() {
-      const combinedProfit = appState.totalCommission + appState.totalCustomerFee;
+      const grossProfit = appState.totalCommission + appState.totalCustomerFee;
+      const netProfit = Math.max(0, grossProfit - appState.totalPpnTax);
       const formattedWallet = formatRupiah(appState.walletBalance);
-      const formattedProfit = formatRupiah(combinedProfit);
+      const formattedNetProfit = formatRupiah(netProfit);
 
       document.getElementById('mobileWalletDisplay').textContent = formattedWallet;
       document.getElementById('sidebarBalanceDisplay').textContent = formattedWallet;
 
-      document.getElementById('topCommDisplay').textContent = formatRupiah(appState.totalCommission);
-      document.getElementById('topFeeDisplay').textContent = formatRupiah(appState.totalCustomerFee);
+      document.getElementById('topGrossDisplay').textContent = formatRupiah(grossProfit);
+      document.getElementById('topTaxDisplay').textContent = `- ${formatRupiah(appState.totalPpnTax)}`;
 
-      document.getElementById('mobCombinedProfit').textContent = formattedProfit;
+      document.getElementById('mobCombinedProfit').textContent = formattedNetProfit;
       document.getElementById('mobResiCount').textContent = `${appState.resiCount} Resi`;
 
-      document.getElementById('sidebarTotalProfit').textContent = formattedProfit;
+      document.getElementById('sidebarTotalProfit').textContent = formattedNetProfit;
       document.getElementById('sidebarTotalResi').textContent = `${appState.resiCount} Resi`;
 
       document.getElementById('recapCommDisplay').textContent = formatRupiah(appState.totalCommission);
       document.getElementById('recapFeeDisplay').textContent = formatRupiah(appState.totalCustomerFee);
-      document.getElementById('recapTotalProfitDisplay').textContent = formattedProfit;
+      document.getElementById('recapTaxDisplay').textContent = `- ${formatRupiah(appState.totalPpnTax)}`;
+      document.getElementById('recapTotalProfitDisplay').textContent = formattedNetProfit;
     }
 
     function renderWalletHistory() {
@@ -2367,7 +2242,6 @@
       renderShipments('ALL');
       renderWalletHistory();
       updateAllBalances();
-      updateProfitSimulator(1000000);
 
       ['originCity', 'destCity', 'actualWeight', 'dimP', 'dimL', 'dimT'].forEach(id => {
         const el = document.getElementById(id);
